@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pack Pédagogique JavaScript — Préparation Soutenance DWWM</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Fira+Code:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e1a;--bg2:#0f1629;--card:#151d35;--accent:#6c63ff;--accent2:#00d4aa;--warn:#ff6b6b;--gold:#ffd166;--text:#e8ecf4;--muted:#8892b0;--code-bg:#0d1117;--border:#1e2d4d}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.slide{width:1200px;min-height:680px;margin:0 auto 30px;background:var(--bg2);border-radius:16px;border:1px solid var(--border);overflow:hidden;page-break-after:always;break-after:page;display:flex;flex-direction:column}
+.slide-header{padding:22px 36px 16px;background:linear-gradient(135deg,var(--card),rgba(108,99,255,0.12));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.slide-icon{font-size:1.8rem}
+.slide-num{font-size:0.7rem;color:var(--accent2);font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.slide-title{font-size:1.55rem;font-weight:800;background:linear-gradient(90deg,#e8ecf4,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.slide-subtitle{font-size:0.85rem;color:var(--muted);margin-top:2px}
+.slide-body{padding:24px 36px;flex:1;display:flex;flex-direction:column;gap:14px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:var(--card);border-radius:10px;padding:16px;border:1px solid var(--border)}
+.card.a{border-color:var(--accent);background:rgba(108,99,255,0.08)}
+.card.s{border-color:var(--accent2);background:rgba(0,212,170,0.08)}
+.card.w{border-color:var(--warn);background:rgba(255,107,107,0.08)}
+.card.g{border-color:var(--gold);background:rgba(255,209,102,0.08)}
+.card h3{font-size:0.95rem;font-weight:700;margin-bottom:8px}
+.ca{color:var(--accent)}.cs{color:var(--accent2)}.cw{color:var(--warn)}.cg{color:var(--gold)}
+pre,code{font-family:'Fira Code',monospace}
+pre{background:var(--code-bg);border-radius:8px;padding:14px;font-size:0.79rem;border:1px solid #1e2d4d;overflow-x:auto;line-height:1.65}
+code{background:rgba(108,99,255,0.15);color:#c3b1e1;padding:1px 5px;border-radius:3px;font-size:0.83em}
+.ql{background:var(--card);border-left:4px solid var(--accent2);border-radius:5px;padding:10px 14px;margin:3px 0;font-size:0.88rem}
+.ql.q{border-left-color:var(--gold)}
+.ql.w{border-left-color:var(--warn)}
+.lvl{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:7px;margin:3px 0;font-size:0.88rem}
+.lvl.l1{background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.25)}
+.lvl.l2{background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.25)}
+.lvl.l3{background:rgba(255,209,102,0.08);border:1px solid rgba(255,209,102,0.25)}
+.bdg{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.65rem;flex-shrink:0}
+.bdg.l1{background:var(--accent2);color:#000}.bdg.l2{background:var(--accent);color:#fff}.bdg.l3{background:var(--gold);color:#000}
+.qrow{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-radius:5px;margin:2px 0;background:var(--card);font-size:0.86rem}
+.qrow:nth-child(even){background:rgba(255,255,255,0.02)}
+.qb{font-size:0.68rem;font-weight:700;padding:2px 9px;border-radius:9px;white-space:nowrap;margin-left:10px}
+.qb.d{background:rgba(0,212,170,0.2);color:var(--accent2)}
+.qb.i{background:rgba(108,99,255,0.2);color:var(--accent)}
+.qb.a{background:rgba(255,209,102,0.2);color:var(--gold)}
+.model{background:linear-gradient(135deg,rgba(0,212,170,0.07),rgba(108,99,255,0.07));border-radius:10px;padding:16px;border:1px solid var(--accent2)}
+.section-cover{min-height:680px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0e1a,#0f1629,rgba(108,99,255,0.1));text-align:center;padding:40px}
+.cover-num{font-size:4rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.cover-cid{font-size:0.75rem;color:var(--accent2);font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-top:8px}
+.cover-title{font-size:2.2rem;font-weight:900;margin:10px 0 5px;color:var(--text)}
+.cover-desc{font-size:0.95rem;color:var(--muted);max-width:560px}
+.main-cover{min-height:700px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#060910,#0f1629,rgba(108,99,255,0.15));text-align:center;padding:50px}
+ul{padding-left:16px} li{margin:4px 0;font-size:0.88rem}
+.divider{height:1px;background:var(--border);margin:8px 0}
+.abox{background:var(--code-bg);border-radius:10px;padding:18px;border:1px solid var(--border);text-align:center}
+.anode{display:inline-block;border-radius:7px;padding:8px 15px;margin:4px;font-size:0.78rem;font-weight:700}
+.anode.a{background:rgba(108,99,255,0.2);border:1px solid var(--accent);color:#c3b1e1}
+.anode.s{background:rgba(0,212,170,0.15);border:1px solid var(--accent2);color:var(--accent2)}
+.anode.g{background:rgba(255,209,102,0.15);border:1px solid var(--gold);color:var(--gold)}
+.anode.w{background:rgba(255,107,107,0.15);border:1px solid var(--warn);color:var(--warn)}
+.arr{font-size:1.3rem;color:var(--muted);margin:0 4px}
+@media print{.slide{page-break-after:always;break-after:page}}
+</style>
+</head>
+<body>
+<div class="slide main-cover">
+<div style="font-size:3.5rem;margin-bottom:10px">⚡</div>
+<div style="font-size:0.8rem;color:var(--accent2);font-weight:700;letter-spacing:4px;text-transform:uppercase">Pack Pédagogique</div>
+<div style="font-size:3rem;font-weight:900;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:12px 0">JavaScript</div>
+<div style="font-size:1.1rem;color:var(--muted);max-width:600px;margin:0 auto 30px">20 concepts essentiels — Préparation Soutenance DWWM<br>Du débutant au niveau jury</div>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:900px;margin:0 auto;text-align:left">
+<div class="card" style="font-size:0.72rem">⚙️ Compilé vs Interprété</div>
+<div class="card" style="font-size:0.72rem">📋 ECMAScript</div>
+<div class="card" style="font-size:0.72rem">🔤 Primitifs vs Objets</div>
+<div class="card" style="font-size:0.72rem">🔄 Casting vs Parsing</div>
+<div class="card" style="font-size:0.72rem">⚖️ == vs ===</div>
+<div class="card" style="font-size:0.72rem">📦 Valeur vs Référence</div>
+<div class="card" style="font-size:0.72rem">🎯 Variables & Scope</div>
+<div class="card" style="font-size:0.72rem">🚀 Hoisting</div>
+<div class="card" style="font-size:0.72rem">➡️ Functions & Arrow</div>
+<div class="card" style="font-size:0.72rem">🎭 Fonctions anonymes</div>
+<div class="card" style="font-size:0.72rem">🔑 This keyword</div>
+<div class="card" style="font-size:0.72rem">🔒 Closures</div>
+<div class="card" style="font-size:0.72rem">🎪 Execution Context</div>
+<div class="card" style="font-size:0.72rem">🔁 Event Loop</div>
+<div class="card" style="font-size:0.72rem">⏳ Async JS</div>
+<div class="card" style="font-size:0.72rem">🗂️ Arrays avancés</div>
+<div class="card" style="font-size:0.72rem">💫 Spread / Rest</div>
+<div class="card" style="font-size:0.72rem">📂 Destructuring</div>
+<div class="card" style="font-size:0.72rem">📦 Modules</div>
+<div class="card" style="font-size:0.72rem">🎁 Bonus & Conseils</div>
+</div>
+</div><div class="slide section-cover">
+<div class="cover-num">⚙️</div>
+<div class="cover-cid">Concept 1 / 20</div>
+<div class="cover-title">Compilé vs Interprété</div>
+<div class="cover-desc">Comment JavaScript s'exécute dans le moteur V8</div>
+</div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 1 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition & Enjeux</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<div class="card a"><h3 class="ca">📖 Définition</h3>
+<p style="font-size:0.88rem"><strong>Compilé :</strong> tout le code est traduit en machine avant exécution (C, C++, Rust).<br><br>
+<strong>Interprété :</strong> le code est lu et exécuté ligne par ligne au runtime (Python, JS historique).<br><br>
+<strong>JIT :</strong> compilation <em>juste-à-temps</em> pendant l'exécution — ce que fait V8 avec JavaScript.</p>
+</div>
+<div class="card g"><h3 class="cg">🎤 Pourquoi c'est évalué ?</h3>
+<p style="font-size:0.88rem">Les jurys DWWM testent si vous comprenez <strong>comment JS s'exécute</strong> dans le navigateur — fondamental pour comprendre le contexte d'exécution, les erreurs runtime et les perfs.</p>
+<div class="ql" style="margin-top:8px">⚠️ Dire "JS est interprété" est <strong>incomplet</strong> — la bonne réponse inclut JIT.</div>
+</div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 1 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Comparaison & exemple concret</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<pre style="font-size:0.76rem">// C++ (COMPILÉ)
+#include &lt;iostream&gt;
+int main() {
+  std::cout &lt;&lt; "Hello";
+}
+// → compilateur → binaire → CPU</pre>
+<pre style="font-size:0.76rem">// JavaScript (interprété/JIT)
+console.log("Hello");
+// → V8 parse → bytecode
+// → JIT compile → CPU</pre>
+</div>
+<div class="cols2">
+<div class="card s"><h3 class="cs">✅ Avantages interprété</h3>
+<ul><li>Pas d'étape de build</li><li>Portable (run anywhere)</li><li>Debug plus rapide</li></ul></div>
+<div class="card w"><h3 class="cw">⚠️ Inconvénients</h3>
+<ul><li>Erreurs détectées au runtime</li><li>Moins performant sans JIT</li><li>Pas de vérification de types</li></ul></div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 1 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Pipeline V8 — du source au CPU</div></div></div>
+<div class="slide-body">
+<div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:16px">Pipeline d'exécution JavaScript (moteur V8 — Chrome/Node.js)</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap">
+<div class="anode a">📝 Source JS</div><span class="arr">→</span>
+<div class="anode a">🔍 Parser<br><span style="font-weight:400;font-size:0.68rem">AST</span></div><span class="arr">→</span>
+<div class="anode s">⚡ Ignition<br><span style="font-weight:400;font-size:0.68rem">Bytecode</span></div><span class="arr">→</span>
+<div class="anode g">🚀 TurboFan<br><span style="font-weight:400;font-size:0.68rem">Machine Code JIT</span></div><span class="arr">→</span>
+<div class="anode w">💻 CPU</div>
+</div>
+<div style="margin-top:14px;font-size:0.8rem;color:var(--muted)">TurboFan optimise les fonctions "chaudes" (fréquemment appelées) en machine code natif</div>
+</div>
+<div class="ql" style="margin-top:8px">🔁 <strong>JIT</strong> = Just-In-Time : on compile <em>pendant</em> l'exécution, pas avant. Le meilleur des deux mondes.</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 1 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body">
+<div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> Différence compilé vs interprété, exemples de langages, avantages/inconvénients</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Cycle parse → AST → bytecode → exécution. Expliquer pourquoi JS est "les deux"</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Pipeline V8 complet (Ignition + TurboFan), différence interprétation pure vs JIT</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 1 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">6 questions classées par niveau</div></div></div>
+<div class="slide-body">
+<div class="qrow"><span>Qu'est-ce qu'un langage compilé ? Donnez un exemple.</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Quelle est la différence avec un langage interprété ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>JavaScript est-il compilé ou interprété ? Justifiez.</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Qu'est-ce que la compilation JIT ? Quel avantage apporte-t-elle ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Comment V8 optimise-t-il les fonctions fréquentes ?</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Différence entre TypeScript (compilé → JS) et JS (interprété/JIT) ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 1 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle structurée</div></div></div>
+<div class="slide-body">
+<div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 Question : "JavaScript est-il compilé ou interprété ?"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> Un langage interprété exécute le code ligne par ligne au runtime ; un compilé produit un binaire avant.</li>
+<li><strong>Exemple :</strong> <code>console.log("hello")</code> — aucune compilation préalable requise, le navigateur l'exécute directement.</li>
+<li><strong>Cas réel :</strong> Historiquement JS était pur interprété. Aujourd'hui V8 utilise JIT — il compile les fonctions chaudes en machine code natif.</li>
+<li><strong>Piège :</strong> Dire "JS est compilé" (non, il n'y a pas d'étape de build) ou "JS est pur interprété" (non, JIT existe).</li>
+</ol>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 1 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle">Erreurs tipos de candidats</div></div></div>
+<div class="slide-body">
+<div class="card w"><h3 class="cw">❌ Réponse #1 — "JavaScript est compilé parce qu'il faut l'installer"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Pourquoi faux :</strong> Confusion entre "installer Node.js" et "compiler son code".<br>
+<strong class="cs">✅ Correction :</strong> On n'installe pas pour compiler JS. Le moteur V8 interprète/JIT le code à l'exécution.</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ Réponse #2 — "Interprété = lent, donc JS est un mauvais choix pour le web"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Pourquoi faux :</strong> Le JIT de V8 rend JS très performant — Google Maps, React, Node.js le prouvent.<br>
+<strong class="cs">✅ Correction :</strong> JS est optimisé par JIT, les benchmarks modernes sont proches du C dans certains cas.</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 1 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle">Scénario réel de soutenance</div></div></div>
+<div class="slide-body">
+<div class="card g"><h3 class="cg">🎭 Le jury demande :</h3>
+<p style="font-size:0.9rem"><em>"Dans votre projet vous utilisez JavaScript. Comment le navigateur exécute-t-il votre code ?"</em></p></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Ce qu'attend le jury</h3>
+<ul style="font-size:0.86rem"><li>Mentionner le moteur JS (V8 pour Chrome, SpiderMonkey pour Firefox)</li>
+<li>Parse → AST → bytecode → exécution</li><li>Bonus : JIT pour les performances</li></ul></div>
+<div class="ql" style="margin-top:10px">💬 <strong>Réponse idéale :</strong> "Le navigateur utilise V8 qui parse mon JS en arbre syntaxique, génère du bytecode via Ignition, puis optimise les sections critiques avec TurboFan (JIT compilation)."</div></div></div><div class="slide section-cover">
+<div class="cover-num">📋</div>
+<div class="cover-cid">Concept 2 / 20</div>
+<div class="cover-title">ECMAScript</div>
+<div class="cover-desc">Le standard qui définit JavaScript — ES6, ES2023 et au-delà</div>
+</div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 2 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition & Enjeux</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<div class="card a"><h3 class="ca">📖 Définition</h3>
+<p style="font-size:0.88rem"><strong>ECMAScript</strong> est le <strong>standard officiel</strong> (spécification) sur lequel est basé JavaScript. Il est défini par <strong>TC39</strong>, un comité de l'ECMA International.<br><br>
+JavaScript est l'<em>implémentation</em> la plus connue d'ECMAScript (il en existe d'autres : JScript, ActionScript).</p></div>
+<div class="card g"><h3 class="cg">🎤 Versions clés</h3>
+<ul style="font-size:0.86rem">
+<li><strong>ES5</strong> (2009) — base stable, <code>strict mode</code></li>
+<li><strong>ES6/ES2015</strong> — révolution : <code>let/const</code>, arrow functions, classes, modules</li>
+<li><strong>ES2017</strong> — <code>async/await</code></li>
+<li><strong>ES2024</strong> — dernière version stable</li></ul></div>
+</div>
+<div class="ql">💡 Retenir : <strong>ECMAScript = spécification</strong> | <strong>JavaScript = implémentation</strong></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 2 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">ES6+ — Les features incontournables</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<pre style="font-size:0.76rem">// AVANT ES6 (ES5)
+var name = "Alice";
+function greet(n) {
+  return "Hello " + n;
+}
+var arr = [1,2,3];
+var doubled = arr.map(function(x){
+  return x * 2;
+});</pre>
+<pre style="font-size:0.76rem">// ES6+ (moderne)
+const name = "Alice";
+const greet = n => `Hello ${n}`;
+
+const arr = [1,2,3];
+const doubled = arr.map(x => x * 2);
+
+// ES2017
+const data = await fetchData();
+// ES2020
+const val = obj?.prop ?? "default";</pre>
+</div>
+<div class="ql">📅 TC39 publie une nouvelle version chaque année depuis ES2015 — d'où la notation "ES2020", "ES2023" etc.</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 2 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Cycle d'une proposition TC39</div></div></div>
+<div class="slide-body">
+<div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:14px">Comment une fonctionnalité entre dans JavaScript</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap">
+<div class="anode a">💡 Stage 0<br><span style="font-size:0.68rem;font-weight:400">Idée</span></div><span class="arr">→</span>
+<div class="anode a">📝 Stage 1<br><span style="font-size:0.68rem;font-weight:400">Proposition</span></div><span class="arr">→</span>
+<div class="anode s">🧪 Stage 2<br><span style="font-size:0.68rem;font-weight:400">Brouillon</span></div><span class="arr">→</span>
+<div class="anode g">✅ Stage 3<br><span style="font-size:0.68rem;font-weight:400">Candidat</span></div><span class="arr">→</span>
+<div class="anode w" style="color:var(--text)">🚀 Stage 4<br><span style="font-size:0.68rem;font-weight:400">Dans la spec!</span></div>
+</div>
+<div style="margin-top:12px;font-size:0.8rem;color:var(--muted)">Les navigateurs peuvent implémenter dès Stage 3. Stage 4 = dans la prochaine version ECMAScript.</div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 2 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body">
+<div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> ECMAScript est le standard, JavaScript l'implémentation. ES6 = 2015, révolution du langage.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Connaître les features ES6 (arrow, let/const, classes, modules), ES2017 (async/await), ES2020 (optional chaining).</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Expliquer TC39, le processus Stage 0→4, la différence entre spécification et implémentation.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 2 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">Questions classées par niveau</div></div></div>
+<div class="slide-body">
+<div class="qrow"><span>Qu'est-ce qu'ECMAScript ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Quelle est la différence entre ECMAScript et JavaScript ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Citez 5 fonctionnalités majeures introduites par ES6.</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Pourquoi utilise-t-on Babel dans certains projets ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Qu'est-ce que TC39 ? Comment valide-t-il une nouvelle feature ?</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Quelle est la différence entre target ES5 et ES2022 dans tsconfig.json ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 2 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body">
+<div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Qu'est-ce qu'ECMAScript et quel est son rôle ?"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> ECMAScript est le standard officiel défini par l'ECMA International via le comité TC39. JavaScript en est l'implémentation principale dans les navigateurs.</li>
+<li><strong>Exemple :</strong> La feature <code>async/await</code> n'existait pas avant ES2017. Elle a été ajoutée à la spécification puis implémentée par Chrome, Firefox, etc.</li>
+<li><strong>Cas réel :</strong> Dans mon projet j'utilise ES6+ : <code>import/export</code>, arrow functions, <code>const/let</code>. J'utilise Babel si je dois supporter des vieux navigateurs.</li>
+<li><strong>Piège :</strong> Confondre ECMAScript et JavaScript, ou croire que "ES6 est une version de Node.js".</li>
+</ol>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 2 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle">Erreurs de candidats</div></div></div>
+<div class="slide-body">
+<div class="card w"><h3 class="cw">❌ "ECMAScript c'est une version de JavaScript, comme ES6 est la 6ème version"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> ECMAScript est la <em>spécification</em>, pas une version. ES6 est le nom court pour la 6ème édition du standard ECMAScript (ES2015).<br>
+<strong class="cs">✅</strong> "ECMAScript est le standard, JavaScript l'implémente. ES6 est la 6ème édition sortie en 2015."</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "ES6 est mieux que JavaScript classique donc on n'utilise plus l'autre"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> ES6 est JavaScript — c'est une évolution, pas un remplacement.<br>
+<strong class="cs">✅</strong> "ES6 est une version plus récente d'ECMAScript qui ajoute des fonctionnalités au langage JavaScript existant."</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 2 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle">Scénario réel</div></div></div>
+<div class="slide-body">
+<div class="card g"><h3 class="cg">🎭 Le jury demande :</h3>
+<p style="font-size:0.9rem"><em>"Dans votre code you utilisez <code>const</code> et des arrow functions. Ces syntaxes viennent d'où ?"</em></p></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attente jury</h3>
+<ul style="font-size:0.86rem"><li>Mentionner ES6/ES2015</li><li>Expliquer que c'est une version du standard ECMAScript</li>
+<li>Optionnel : Babel pour la compatibilité vieux navigateurs</li></ul></div>
+<div class="ql" style="margin-top:10px">💬 <strong>Réponse :</strong> "<code>const</code> et les arrow functions sont des fonctionnalités introduites par ECMAScript 2015 (ES6). Le standard ECMAScript est défini par TC39 et implémenté par les navigateurs."</div></div></div><div class="slide section-cover"><div class="cover-num">🔤</div>
+<div class="cover-cid">Concept 3 / 20</div><div class="cover-title">Primitifs vs Objets (Types)</div>
+<div class="cover-desc">Les 7 primitifs JavaScript et les types complexes</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 3 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Types de données en JS</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<div class="card a"><h3 class="ca">🔹 Primitifs (7 types)</h3>
+<pre style="font-size:0.76rem">string     → "hello", 'world', `template`
+number     → 42, 3.14, NaN, Infinity
+boolean    → true, false
+null       → absence intentionnelle
+undefined  → non initialisé
+symbol     → identifiant unique (ES6)
+bigint     → 9007199254740993n (ES2020)</pre></div>
+<div class="card s"><h3 class="cs">🔸 Types complexes (objets)</h3>
+<pre style="font-size:0.76rem">Object     → { name: "Alice", age: 25 }
+Array      → [1, 2, 3]  // Array est un Object
+Function   → function() {} // aussi un Object
+Date, Map, Set, RegExp...
+// typeof null === "object" ← bug célèbre!</pre></div>
+</div>
+<div class="ql">⚠️ <strong>Piège classique :</strong> <code>typeof null === "object"</code> — c'est un bug historique de JS qui n'a jamais été corrigé.</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 3 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Différences clés</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<pre style="font-size:0.76rem">// Primitifs — immutables
+let a = "hello";
+a.toUpperCase(); // "HELLO"
+console.log(a);  // "hello" — non modifié!
+
+// typeof pour vérifier
+typeof "hi"        // "string"
+typeof 42          // "number"
+typeof true        // "boolean"
+typeof undefined   // "undefined"
+typeof null        // "object" ← BUG!</pre>
+<pre style="font-size:0.76rem">// Objets — mutables
+const obj = { x: 1 };
+obj.x = 2; // OK — on mute l'objet
+// const bloque la réaffectation, pas la mutation
+
+// instanceof pour les objets
+[] instanceof Array    // true
+{} instanceof Object   // true
+typeof []              // "object"</pre>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 3 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Mémoire : Stack vs Heap</div></div></div>
+<div class="slide-body">
+<div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:14px">Comment les types sont stockés en mémoire</div>
+<div class="cols2" style="gap:20px">
+<div><div style="color:var(--accent2);font-weight:700;margin-bottom:8px;font-size:0.82rem">📦 STACK (primitifs)</div>
+<div class="anode s" style="display:block;margin:4px 0">a = "hello" ← valeur directe</div>
+<div class="anode s" style="display:block;margin:4px 0">b = 42 ← valeur directe</div>
+<div class="anode s" style="display:block;margin:4px 0">c = true ← valeur directe</div></div>
+<div><div style="color:var(--accent);font-weight:700;margin-bottom:8px;font-size:0.82rem">🗄️ HEAP (objets)</div>
+<div class="anode a" style="display:block;margin:4px 0">obj → [REF: 0x001] → {x:1}</div>
+<div class="anode a" style="display:block;margin:4px 0">arr → [REF: 0x002] → [1,2,3]</div>
+<div style="font-size:0.75rem;color:var(--muted);margin-top:6px">La variable contient une référence, pas la valeur</div></div>
+</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 3 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body">
+<div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> Citer les 7 primitifs, différence avec les objets, <code>typeof</code></div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Immutabilité des primitifs, mutabilité des objets, bug <code>typeof null</code>, Stack vs Heap</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Expliquer les implications pour passage par valeur/référence, coercition de types, NaN</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 3 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">Questions classées</div></div></div>
+<div class="slide-body">
+<div class="qrow"><span>Citez les 7 types primitifs JavaScript.</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Quelle est la différence entre un primitif et un objet ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Que retourne <code>typeof null</code> ? Pourquoi ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Pourquoi peut-on faire <code>const obj = {}; obj.x = 1;</code> avec <code>const</code> ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Qu'est-ce que NaN ? <code>typeof NaN</code> retourne quoi ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Pourquoi <code>"5" + 3 = "53"</code> mais <code>"5" - 3 = 2</code> en JavaScript ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 3 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body">
+<div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Quelle est la différence entre primitif et objet en JS ?"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> Les primitifs (string, number, boolean, null, undefined, symbol, bigint) sont des valeurs simples, immutables, stockées directement. Les objets sont des structures complexes, mutables, stockées par référence.</li>
+<li><strong>Exemple :</strong> <code>let x = 5; let y = x; y = 10;</code> → x reste 5 (copie). Mais <code>const a = {}; const b = a; b.x = 1;</code> → a.x vaut aussi 1 (référence).</li>
+<li><strong>Cas réel :</strong> En React, on crée toujours un nouvel objet <code>setState({...state, key: val})</code> pour déclencher le re-render, car la référence doit changer.</li>
+<li><strong>Piège :</strong> <code>typeof null === "object"</code> — bug historique de JS. null est un primitif malgré ce que dit typeof.</li>
+</ol>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 3 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card w"><h3 class="cw">❌ "null et undefined c'est la même chose"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> null = absence intentionnelle (développeur a mis null). undefined = non initialisé (JS l'a mis).<br>
+<strong class="cs">✅</strong> <code>null == undefined → true</code> (égalité faible) mais <code>null === undefined → false</code></p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "const empêche toute modification d'un objet"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> const empêche la réaffectation de la variable, pas la mutation de l'objet qu'elle référence.<br>
+<strong class="cs">✅</strong> Pour vraiment freezer un objet : <code>Object.freeze(obj)</code></p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 3 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<p style="font-size:0.9rem"><em>"Que se passe-t-il ici ? <code>const arr = [1,2,3]; arr.push(4); console.log(arr);</code>"</em></p></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attente jury</h3>
+<ul style="font-size:0.86rem"><li>Affiche <code>[1,2,3,4]</code> — pas d'erreur</li>
+<li>Expliquer : <code>const</code> bloque la réaffectation, pas la mutation</li>
+<li>Array est un objet, stocké par référence sur le heap</li></ul></div>
+<div class="ql" style="margin-top:10px">💬 <strong>Réponse :</strong> "arr vaut [1,2,3,4]. const empêche de faire arr = autre chose, mais comme un Array est un objet stocké par référence, push() mute l'objet original sans problème."</div></div></div><div class="slide section-cover"><div class="cover-num">🔄</div>
+<div class="cover-cid">Concept 4 / 20</div><div class="cover-title">Casting vs Parsing</div>
+<div class="cover-desc">Conversion de types en JavaScript</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 4 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Type coercion vs type conversion</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<div class="card a"><h3 class="ca">📖 Définitions</h3>
+<p style="font-size:0.87rem"><strong>Casting (coercition implicite) :</strong> JS convertit automatiquement les types pour faire une opération.<br><br>
+<strong>Parsing :</strong> Conversion explicite d'une chaîne vers un nombre avec <code>parseInt()</code>, <code>parseFloat()</code>.<br><br>
+<strong>Type conversion explicite :</strong> <code>Number()</code>, <code>String()</code>, <code>Boolean()</code></p></div>
+<div class="card g"><h3 class="cg">⚠️ Importance</h3>
+<p style="font-size:0.87rem">La coercition implicite de JS est source de nombreux bugs. Comprendre quand et comment JS convertit les types est <strong>critique</strong> pour éviter les comportements inattendus.</p>
+<div class="ql q" style="margin-top:8px">🎤 Jury : "Pourquoi <code>'5' + 3</code> donne <code>'53'</code> ?"</div></div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 4 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemples concrets</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<pre style="font-size:0.75rem">// COERCITION IMPLICITE (casting)
+"5" + 3      // "53" (+ concatène si string)
+"5" - 3      // 2   (- force number)
+"5" * "3"    // 15  (conversion auto)
+true + 1     // 2   (true → 1)
+false + 1    // 1   (false → 0)
+null + 1     // 1   (null → 0)
+undefined + 1 // NaN
+[] + {}      // "[object Object]" 🤪
+{} + []      // 0 (! context dépendant)</pre>
+<pre style="font-size:0.75rem">// CONVERSION EXPLICITE
+Number("42")      // 42
+Number("42px")    // NaN
+Number("")        // 0
+Number(true)      // 1
+Number(null)      // 0
+Number(undefined) // NaN
+
+parseInt("42px")  // 42 (s'arrête au non-numérique)
+parseFloat("3.14abc") // 3.14
++"42"             // 42 (unary + = conversion rapide)
+!!"hello"         // true (double négation → booléen)</pre>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 4 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Arbre de décision coercition</div></div></div>
+<div class="slide-body">
+<div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:14px">Comment JS choisit le type lors d'une opération</div>
+<div style="text-align:center;font-size:0.82rem">
+<div class="anode a" style="margin-bottom:10px">Expression mixte : "5" + 3</div>
+<div class="arr" style="display:block;font-size:0.9rem">↓ L'opérateur + est impliqué</div>
+<div style="display:flex;justify-content:center;gap:30px;margin:10px 0">
+<div><div class="anode w">Un opérande est string ?</div>
+<div style="margin-top:6px;font-size:0.78rem">OUI → concaténation<br>"5" + 3 = <strong>"53"</strong></div></div>
+<div><div class="anode s">Tous numbers ?</div>
+<div style="margin-top:6px;font-size:0.78rem">OUI → addition<br>5 + 3 = <strong>8</strong></div></div>
+</div>
+<div class="ql w" style="margin-top:8px;text-align:left">Règle : <code>-</code>, <code>*</code>, <code>/</code> convertissent toujours en number. <code>+</code> préfère string si un opérande est string.</div>
+</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 4 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> <code>Number()</code>, <code>String()</code>, <code>parseInt()</code>, <code>parseFloat()</code></div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Comprendre la coercition implicite avec <code>+</code>, différence Number() vs parseInt()</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Expliquer Abstract Equality Comparison, coercition truthy/falsy, cas bizarres de JS</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 4 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="qrow"><span>Que retourne <code>parseInt("10px")</code> ? Et <code>Number("10px")</code> ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Quelle est la différence entre <code>parseInt</code> et <code>Number()</code> ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Pourquoi <code>"5" + 3 = "53"</code> mais <code>"5" - 3 = 2</code> ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Que sont les valeurs "falsy" en JavaScript ? Citez-les toutes.</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Expliquez le résultat de <code>[] == false</code> en JavaScript.</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Pourquoi <code>0.1 + 0.2 !== 0.3</code> en JavaScript ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 4 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body">
+<div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Quelle est la différence entre <code>parseInt</code> et <code>Number()</code> ?"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> <code>parseInt()</code> parse une chaîne et s'arrête au premier caractère non-numérique. <code>Number()</code> convertit la valeur entière ou retourne NaN si invalide.</li>
+<li><strong>Exemple :</strong> <code>parseInt("42px") → 42</code>, <code>Number("42px") → NaN</code>. <code>parseInt("3.9") → 3</code> (entier), <code>Number("3.9") → 3.9</code>.</li>
+<li><strong>Cas réel :</strong> Pour récupérer un ID depuis l'URL (<code>"?id=5"</code>) j'utilise <code>parseInt</code>, mais pour valider un input numérique pur, je préfère <code>Number()</code> + vérification <code>isNaN()</code>.</li>
+<li><strong>Piège :</strong> <code>parseInt("0x10") → 16</code> (hexadécimal). Toujours passer la base : <code>parseInt("10", 10)</code>.</li>
+</ol>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 4 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card w"><h3 class="cw">❌ "parseInt et Number c'est pareil, ils convertissent en nombre"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> parseInt parse progressivement et ignore le reste. Number convertit en entier/flottant ou NaN.<br>
+<strong class="cs">✅</strong> "parseInt('42px') = 42, Number('42px') = NaN — ils ne se comportent pas pareil sur les chaînes mixtes."</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "NaN c'est null" ou "NaN veut dire erreur"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> NaN = "Not a Number", c'est un nombre spécial de type number. NaN !== null. NaN !== NaN (!).<br>
+<strong class="cs">✅</strong> Utiliser <code>isNaN()</code> ou <code>Number.isNaN()</code> pour tester (pas <code>=== NaN</code>).</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 4 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<p style="font-size:0.9rem"><em>"Un utilisateur entre son âge dans un input HTML. Vous récupérez <code>"25"</code> (string). Comment vérifier et utiliser cette valeur ?"</em></p></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attente jury</h3>
+<ul style="font-size:0.86rem"><li>Convertir explicitement : <code>const age = Number(input.value)</code></li>
+<li>Valider : <code>if (isNaN(age) || age &lt; 0) return "erreur"</code></li>
+<li>Mentionner les dangers de la coercition implicite</li></ul></div>
+<pre style="font-size:0.78rem">const raw = document.getElementById('age').value; // "25"
+const age = Number(raw);
+if (Number.isNaN(age) || age &lt;= 0) {
+  alert("Âge invalide");
+} else {
+  console.log(`Âge valide: ${age}`); // 25 (number)
+}</pre></div></div><div class="slide section-cover"><div class="cover-num">⚖️</div>
+<div class="cover-cid">Concept 5 / 20</div><div class="cover-title">== vs ===</div>
+<div class="cover-desc">Égalité faible vs égalité stricte — une question de jury classique</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 5 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">La différence fondamentale</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<div class="card a"><h3 class="ca">== Égalité abstraite (faible)</h3>
+<p style="font-size:0.87rem">Compare en <strong>permettant la coercition de types</strong>. JavaScript convertit les opérandes avant de comparer.<br><br>Suivit l'algorithme "Abstract Equality Comparison" de la spec ECMAScript.</p></div>
+<div class="card s"><h3 class="cs">=== Égalité stricte</h3>
+<p style="font-size:0.87rem">Compare <strong>type ET valeur</strong>. Aucune coercition. Si les types sont différents → <code>false</code>.<br><br>C'est ce que vous devriez utiliser <strong>par défaut</strong> dans tout code professionnel.</p></div>
+</div>
+<div class="ql q">🎤 <strong>Question jury très fréquente :</strong> "Différence entre == et ===, et quand utilisez-vous l'un vs l'autre ?"</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 5 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Cas concrets surprenants</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<pre style="font-size:0.75rem">// == avec coercition
+0 == false      // true  (false → 0)
+1 == true       // true  (true → 1)
+"" == false     // true  (both → 0)
+null == undefined // true (cas spécial)
+"5" == 5        // true  ("5" → 5)
+[] == false     // true  ([] → "" → 0)
+[] == 0         // true
+
+// NaN bizarre
+NaN == NaN      // false (toujours!)
+NaN === NaN     // false (jamais égal à lui-même)</pre>
+<pre style="font-size:0.75rem">// === sans coercition
+0 === false     // false (number vs boolean)
+1 === true      // false
+"" === false    // false
+null === undefined // false
+"5" === 5       // false (string vs number)
+[] === []       // false (deux refs différentes)
+
+// BONNE PRATIQUE
+const a = "5";
+if (a === "5") { /* string check */ }
+if (Number(a) === 5) { /* number check */ }</pre>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 5 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Table de vérité == vs ===</div></div></div>
+<div class="slide-body">
+<div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Les cas les plus piégeux</div>
+<table style="width:100%;border-collapse:collapse;font-size:0.78rem;font-family:'Fira Code',monospace">
+<tr style="background:rgba(108,99,255,0.15)"><th style="padding:6px 10px;text-align:left">Expression</th><th style="padding:6px">==</th><th style="padding:6px">===</th><th style="padding:6px;text-align:left">Raison</th></tr>
+<tr style="background:rgba(255,255,255,0.03)"><td style="padding:5px 10px">null == undefined</td><td style="padding:5px;color:var(--accent2);text-align:center">✓</td><td style="padding:5px;color:var(--warn);text-align:center">✗</td><td style="padding:5px;color:var(--muted)">Cas spécial ECMAScript</td></tr>
+<tr><td style="padding:5px 10px">0 == false</td><td style="padding:5px;color:var(--accent2);text-align:center">✓</td><td style="padding:5px;color:var(--warn);text-align:center">✗</td><td style="padding:5px;color:var(--muted)">false → 0</td></tr>
+<tr style="background:rgba(255,255,255,0.03)"><td style="padding:5px 10px">"0" == false</td><td style="padding:5px;color:var(--accent2);text-align:center">✓</td><td style="padding:5px;color:var(--warn);text-align:center">✗</td><td style="padding:5px;color:var(--muted)">"0"→0, false→0</td></tr>
+<tr><td style="padding:5px 10px">NaN == NaN</td><td style="padding:5px;color:var(--warn);text-align:center">✗</td><td style="padding:5px;color:var(--warn);text-align:center">✗</td><td style="padding:5px;color:var(--muted)">NaN ≠ jamais lui-même</td></tr>
+<tr style="background:rgba(255,255,255,0.03)"><td style="padding:5px 10px">[] == []</td><td style="padding:5px;color:var(--warn);text-align:center">✗</td><td style="padding:5px;color:var(--warn);text-align:center">✗</td><td style="padding:5px;color:var(--muted)">Deux refs différentes</td></tr>
+</table></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 5 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> == avec coercition / === sans. Toujours utiliser === dans du code pro.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Citer 5 cas surprenants de ==. Expliquer null == undefined (cas spécial spec).</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Expliquer Abstract Equality Comparison, Object.is(), pourquoi NaN !== NaN.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 5 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="qrow"><span>Quelle est la différence entre == et === ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Lequel utiliseriez-vous en production ? Pourquoi ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Que retourne <code>null == undefined</code> ? Et <code>null === undefined</code> ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Pourquoi <code>NaN !== NaN</code> est vrai ? Comment tester NaN ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Quand est-il acceptable d'utiliser == (cas légitimes) ?</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Qu'est-ce que <code>Object.is()</code> et en quoi diffère-t-il de === ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 5 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Différence == vs === et quand utiliser l'un vs l'autre ?"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> <code>==</code> compare avec coercition de types (JS convertit si besoin). <code>===</code> compare type ET valeur sans conversion.</li>
+<li><strong>Exemple :</strong> <code>"5" == 5 → true</code> (string converti en number). <code>"5" === 5 → false</code> (types différents).</li>
+<li><strong>Cas réel :</strong> Dans mon code, j'utilise toujours <code>===</code>. La seule exception acceptable : <code>val == null</code> pour tester null OU undefined en une expression.</li>
+<li><strong>Piège :</strong> <code>NaN !== NaN</code> — NaN n'est jamais égal à lui-même. Pour tester NaN → <code>Number.isNaN(val)</code>.</li>
+</ol>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 5 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card w"><h3 class="cw">❌ "== est plus rapide donc je l'utilise"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> La différence de performance est négligeable. L'argument pour === est la <em>prévisibilité</em> et la lisibilité, pas la vitesse.<br>
+<strong class="cs">✅</strong> "J'utilise === pour éviter les comportements inattendus liés à la coercition."</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "== compare la valeur, === compare la référence pour les objets"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> Pour les objets, == et === comparent TOUS LES DEUX la référence. <code>[] == []</code> est false avec les deux.<br>
+<strong class="cs">✅</strong> La vraie différence est la coercition de types pour les primitifs.</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 5 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card g"><h3 class="cg">🎭 Jury : Code Review</h3>
+<pre style="font-size:0.8rem">function isAdmin(role) {
+  if (role == "admin") { return true; }
+  if (role == 1) { return true; }
+  return false;
+}</pre></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attendu</h3>
+<ul style="font-size:0.86rem"><li>Identifier l'usage de ==</li>
+<li>Pointer le risque : <code>isAdmin(true)</code> retournerait true (coercition true→1)</li>
+<li>Corriger en === avec des types cohérents</li></ul></div>
+<pre style="font-size:0.78rem">// Version corrigée
+function isAdmin(role) {
+  return role === "admin" || role === 1; // explicite, prédictible
+}</pre></div></div><div class="slide section-cover"><div class="cover-num">📦</div>
+<div class="cover-cid">Concept 6 / 20</div><div class="cover-title">Valeur vs Référence</div>
+<div class="cover-desc">Comprendre comment JS passe les données entre variables et fonctions</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 6 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">La règle fondamentale</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<div class="card a"><h3 class="ca">📌 Règle simple</h3>
+<p style="font-size:0.88rem"><strong>Primitifs</strong> → passés par <strong>valeur</strong> (copie)<br><br>
+<strong>Objets/Arrays/Functions</strong> → passés par <strong>référence</strong> (même adresse mémoire)<br><br>
+Cela s'applique aussi bien à l'affectation de variables qu'au passage en argument de fonction.</p></div>
+<div class="card g"><h3 class="cg">⚠️ Importance soutenance</h3>
+<p style="font-size:0.88rem">Cette notion explique des bugs courants : modifier un objet passé en paramètre modifie l'original. Comprendre cela est essentiel pour écrire des fonctions <strong>pures</strong> et prévisibles.</p></div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 6 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemples côte à côte</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<pre style="font-size:0.76rem">// PAR VALEUR (primitifs)
+let a = 5;
+let b = a;  // copie de la valeur
+b = 10;
+console.log(a); // 5 — a non modifié!
+
+function double(x) {
+  x = x * 2;
+  return x;
+}
+let n = 5;
+double(n);
+console.log(n); // 5 — n non modifié!</pre>
+<pre style="font-size:0.76rem">// PAR RÉFÉRENCE (objets)
+const obj1 = { name: "Alice" };
+const obj2 = obj1; // même référence!
+obj2.name = "Bob";
+console.log(obj1.name); // "Bob" ← modifié!
+
+function rename(o) {
+  o.name = "Charlie"; // mute l'original!
+}
+rename(obj1);
+console.log(obj1.name); // "Charlie"
+
+// Pour copier: spread ou Object.assign
+const copy = { ...obj1 }; // shallow copy</pre>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 6 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Stack et Heap — visualisation</div></div></div>
+<div class="slide-body">
+<div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Représentation mémoire de <code>const a = 5</code> vs <code>const obj = {x:1}</code></div>
+<div class="cols2" style="gap:20px;text-align:center">
+<div>
+<div style="color:var(--accent2);font-weight:700;font-size:0.82rem;margin-bottom:8px">STACK</div>
+<div class="anode s" style="display:block;margin:4px">a ──→ 5</div>
+<div class="anode s" style="display:block;margin:4px">b ──→ 5 (copie)</div>
+<div style="font-size:0.75rem;color:var(--muted);margin-top:6px">Modifier b ne touche pas a</div>
+</div>
+<div>
+<div style="color:var(--accent);font-weight:700;font-size:0.82rem;margin-bottom:8px">STACK + HEAP</div>
+<div class="anode a" style="display:block;margin:4px">obj1 ──→ [0x001]</div>
+<div class="anode a" style="display:block;margin:4px">obj2 ──→ [0x001] ← même!</div>
+<div class="anode g" style="display:block;margin:4px">HEAP[0x001] = {name:"Alice"}</div>
+<div style="font-size:0.75rem;color:var(--muted);margin-top:6px">obj1 et obj2 pointent le même objet</div>
+</div>
+</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 6 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> Primitifs = valeur, Objets = référence. Modifier un objet passé en fonction modifie l'original.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Deep copy vs shallow copy (<code>JSON.parse/stringify</code>, <code>structuredClone</code>, spread). Implication pour les bugs.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Fonctions pures, immutabilité, React state, <code>structuredClone()</code> ES2022.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 6 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="qrow"><span>Qu'est-ce que le passage par valeur ? Par référence ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Quel type est passé par valeur en JS ? Par référence ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Que se passe-t-il si on modifie un objet passé en paramètre ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Comment faire une copie profonde (deep copy) d'un objet ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Différence entre shallow copy (spread) et deep copy (structuredClone) ?</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Pourquoi l'immutabilité est-elle importante dans React ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 6 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Expliquez le passage par valeur vs référence"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> Par valeur : on copie la valeur, les deux variables sont indépendantes. Par référence : on partage l'adresse mémoire, modifier l'un affecte l'autre.</li>
+<li><strong>Exemple :</strong> <code>let a=5; let b=a; b=10;</code> → a reste 5. Mais <code>const o1={x:1}; const o2=o1; o2.x=2;</code> → o1.x vaut aussi 2.</li>
+<li><strong>Cas réel :</strong> En React, on ne mute jamais le state directement — on crée une nouvelle référence avec <code>{...state, prop: val}</code> pour déclencher le re-render.</li>
+<li><strong>Piège :</strong> Le spread operator <code>{...obj}</code> fait une copie superficielle (shallow). Les objets imbriqués sont toujours partagés par référence.</li>
+</ol>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 6 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card w"><h3 class="cw">❌ "const passe par valeur, let passe par référence"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> const/let ne changent pas le mécanisme de passage. C'est le <em>type de données</em> qui détermine valeur vs référence.<br>
+<strong class="cs">✅</strong> "Primitifs (string, number...) toujours par valeur. Objets (arrays, functions, objets) toujours par référence."</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "<code>{...obj}</code> fait une copie complète, aucun risque de mutation"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> Le spread est shallow — les niveaux imbriqués restent des références.<br>
+<strong class="cs">✅</strong> Pour une deep copy : <code>structuredClone(obj)</code> (ES2022) ou <code>JSON.parse(JSON.stringify(obj))</code>.</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 6 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<pre style="font-size:0.8rem">function addItem(cart, item) {
+  cart.items.push(item);
+  return cart;
+}
+const myCart = { items: ["🍕"] };
+const newCart = addItem(myCart, "🍔");
+console.log(myCart.items); // ?</pre></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attendu</h3>
+<ul style="font-size:0.86rem"><li>Affiche <code>["🍕", "🍔"]</code> — myCart est muté!</li>
+<li>Expliquer que l'objet est passé par référence</li>
+<li>Proposer une version immutable : <code>return { ...cart, items: [...cart.items, item] }</code></li></ul></div></div></div><div class="slide section-cover"><div class="cover-num">🎯</div>
+<div class="cover-cid">Concept 7 / 20</div><div class="cover-title">Variables & Scoping</div>
+<div class="cover-desc">var / let / const — portée, différences et bonnes pratiques</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 7 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Trois façons de déclarer</div></div></div>
+<div class="slide-body">
+<div class="cols3">
+<div class="card w"><h3 class="cw">var — Éviter!</h3>
+<ul style="font-size:0.83rem"><li>Scope: fonction</li><li>Hoisted (undefined)</li><li>Redéclarable</li><li>Globale hors fonction</li></ul></div>
+<div class="card a"><h3 class="ca">let — Utilisez!</h3>
+<ul style="font-size:0.83rem"><li>Scope: bloc <code>{}</code></li><li>Hoisted (TDZ)</li><li>Non-redéclarable</li><li>Réassignable</li></ul></div>
+<div class="card s"><h3 class="cs">const — Préférez!</h3>
+<ul style="font-size:0.83rem"><li>Scope: bloc <code>{}</code></li><li>Hoisted (TDZ)</li><li>Non-redéclarable</li><li>Non-réassignable</li></ul></div>
+</div>
+<div class="ql">💡 <strong>Règle :</strong> const par défaut → let si besoin de réassigner → jamais var (sauf legacy)</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 7 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Scoping en action</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<pre style="font-size:0.75rem">// VAR — scope fonction
+function test() {
+  if (true) {
+    var x = 10; // scope: toute la fonction
+  }
+  console.log(x); // 10 — accessible!
+}
+// var "fuit" hors du bloc if
+
+for (var i=0; i&lt;3; i++) {
+  setTimeout(() => console.log(i), 100);
+} // Affiche: 3, 3, 3 (bug classique!)</pre>
+<pre style="font-size:0.75rem">// LET — scope bloc {}
+function test() {
+  if (true) {
+    let y = 10; // scope: seulement if{}
+  }
+  console.log(y); // ReferenceError!
+}
+
+for (let i=0; i&lt;3; i++) {
+  setTimeout(() => console.log(i), 100);
+} // Affiche: 0, 1, 2 — correct!
+
+// CONST — immutable binding
+const PI = 3.14159;
+PI = 3; // TypeError: Assignment to constant</pre>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 7 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Scope chain — recherche de variable</div></div></div>
+<div class="slide-body">
+<div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Comment JS trouve une variable — de l'intérieur vers l'extérieur</div>
+<div style="border:2px solid var(--muted);border-radius:10px;padding:16px;position:relative">
+<div style="color:var(--muted);font-size:0.72rem;position:absolute;top:6px;right:10px">Global Scope</div>
+<div class="anode a" style="display:block;margin:4px">const globalVar = "global";</div>
+<div style="border:2px solid var(--accent);border-radius:8px;padding:12px;margin-top:8px;position:relative">
+<div style="color:var(--accent);font-size:0.72rem;position:absolute;top:4px;right:8px">Function Scope</div>
+<div class="anode a" style="display:block;margin:4px">const funcVar = "func";</div>
+<div style="border:2px solid var(--accent2);border-radius:6px;padding:10px;margin-top:8px;position:relative">
+<div style="color:var(--accent2);font-size:0.72rem;position:absolute;top:3px;right:8px">Block Scope</div>
+<div class="anode s" style="display:block;margin:4px">const blockVar = "block";</div>
+<div style="font-size:0.75rem;color:var(--muted);margin-top:4px">→ Accès: blockVar ✓, funcVar ✓, globalVar ✓</div>
+</div></div></div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 7 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> var=fonction scope, let/const=bloc scope. Toujours préférer const puis let.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Bug setTimeout+var. TDZ (Temporal Dead Zone) pour let/const. Scope chain.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Expliquer le bug for+var, la TDZ, IIFE avec var (pattern ancien).</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 7 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="qrow"><span>Quelle est la différence entre var, let et const ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Qu'est-ce que le "scope" (portée) en JavaScript ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Pourquoi ce code affiche 3 fois "3" ? <code>for(var i=0;i&lt;3;i++) setTimeout(()=>log(i),0)</code></span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Qu'est-ce que la Temporal Dead Zone (TDZ) ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Expliquez le scope chain avec un exemple.</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Qu'est-ce qu'une IIFE ? Pourquoi l'utilisait-on avant ES6 ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 7 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Différence var, let, const et quand les utiliser ?"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> var a un scope fonction et est hoistée. let et const ont un scope bloc ({}). const ne peut pas être réassignée.</li>
+<li><strong>Exemple :</strong> Dans un <code>if{}</code>, une variable <code>let</code> n'existe que dans ce bloc. Une variable <code>var</code> serait accessible après le bloc — source de bugs.</li>
+<li><strong>Cas réel :</strong> Dans mon code, j'utilise const pour les valeurs fixes (imports, configs), let pour les compteurs ou variables réassignées, et j'évite var complètement.</li>
+<li><strong>Piège :</strong> Le bug classique : <code>for(var i...)</code> + closure capture toujours la dernière valeur. Solution : <code>let</code> qui crée un nouveau binding à chaque itération.</li>
+</ol>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 7 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card w"><h3 class="cw">❌ "const veut dire que la variable ne change jamais"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Incomplet :</strong> const empêche la réaffectation du binding, pas la mutation de l'objet.<br>
+<strong class="cs">✅</strong> <code>const arr = []; arr.push(1);</code> fonctionne. const "gèle" la variable, pas son contenu.</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "var est mieux parce qu'on peut la réutiliser partout"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Anti-pattern :</strong> La portée globale de var est justement le problème — source de conflits et de bugs difficiles à déboguer.<br>
+<strong class="cs">✅</strong> Le scope bloc de let/const est une protection — les variables restent locales à leur contexte.</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 7 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<pre style="font-size:0.8rem">// Que vaut i dans chaque cas ?
+for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() => console.log("var:", i), 0);
+}
+for (let j = 0; j &lt; 3; j++) {
+  setTimeout(() => console.log("let:", j), 0);
+}</pre></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attendu</h3>
+<ul style="font-size:0.86rem"><li>var: affiche <code>3, 3, 3</code> — i est partagé par toutes les closures</li>
+<li>let: affiche <code>0, 1, 2</code> — j crée un nouveau binding à chaque itération</li>
+<li>Expliquer le lien avec les closures et le scope bloc</li></ul></div></div></div><div class="slide section-cover"><div class="cover-num">🚀</div>
+<div class="cover-cid">Concept 8 / 20</div><div class="cover-title">Hoisting</div>
+<div class="cover-desc">La montée des déclarations — une source de confusion réelle</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 8 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Que signifie hoist ?</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<div class="card a"><h3 class="ca">📖 Définition</h3>
+<p style="font-size:0.88rem">Le <strong>hoisting</strong> (levage) est le mécanisme par lequel JavaScript déplace les <strong>déclarations</strong> (pas les initialisations) en haut de leur scope avant l'exécution.<br><br>
+Concrètement : on peut utiliser une variable <code>var</code> ou appeler une function déclaration <strong>avant</strong> leur définition dans le code.</p></div>
+<div class="card g"><h3 class="cg">⚠️ Qui est hoistié ?</h3>
+<ul style="font-size:0.87rem">
+<li><code>var</code> → hoistée, initialisée à <code>undefined</code></li>
+<li>function déclaration → hoistée complète (nom + corps)</li>
+<li><code>let/const</code> → hoistées mais en TDZ (erreur si accès avant)</li>
+<li>function expression → comme var/let/const selon la déclaration</li>
+</ul></div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 8 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemples concrets</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<pre style="font-size:0.75rem">// VAR HOISTING
+console.log(x); // undefined (pas d'erreur!)
+var x = 5;
+console.log(x); // 5
+// Équivalent à:
+var x; // hoistée ici
+console.log(x); // undefined
+x = 5;
+
+// FUNCTION DECLARATION hoistée
+greet(); // "Hello!" — fonctionne!
+function greet() {
+  console.log("Hello!");
+}</pre>
+<pre style="font-size:0.75rem">// LET/CONST — TDZ
+console.log(y); // ReferenceError!
+let y = 5; // TDZ jusqu'ici
+
+// FUNCTION EXPRESSION — non hoistée
+greet2(); // TypeError: greet2 is not a function
+var greet2 = function() {
+  console.log("Hello 2!");
+};
+// greet2 est hoistée (var) mais
+// uniquement comme undefined
+
+// ARROW FUNCTION — même comportement
+const greet3 = () => "Hello";
+greet3(); // doit être après la déclaration</pre>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 8 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Phases d'exécution JS</div></div></div>
+<div class="slide-body">
+<div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">JavaScript exécute le code en 2 phases</div>
+<div class="cols2" style="gap:20px">
+<div>
+<div style="color:var(--accent2);font-weight:700;font-size:0.82rem;margin-bottom:8px">Phase 1 — Création (compilation)</div>
+<div class="anode s" style="display:block;margin:4px">✓ Scan toutes les déclarations</div>
+<div class="anode s" style="display:block;margin:4px">✓ var → undefined dans scope</div>
+<div class="anode s" style="display:block;margin:4px">✓ function → mémorisée entière</div>
+<div class="anode s" style="display:block;margin:4px">✓ let/const → marquées TDZ</div>
+</div>
+<div>
+<div style="color:var(--accent);font-weight:700;font-size:0.82rem;margin-bottom:8px">Phase 2 — Exécution</div>
+<div class="anode a" style="display:block;margin:4px">→ Code exécuté ligne par ligne</div>
+<div class="anode a" style="display:block;margin:4px">→ var reçoit sa vraie valeur</div>
+<div class="anode a" style="display:block;margin:4px">→ let/const quitte la TDZ</div>
+<div class="anode a" style="display:block;margin:4px">→ function déjà prête</div>
+</div>
+</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 8 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> var est hoistée à undefined. function déclarations sont hoistées. let/const non (TDZ).</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Function expression vs function déclaration. Différence var vs let/const dans le hoisting.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> 2 phases d'exécution JS. TDZ. Pourquoi les classes ne sont pas hoistées.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 8 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="qrow"><span>Qu'est-ce que le hoisting en JavaScript ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Que retourne <code>console.log(x)</code> avant <code>var x = 5</code> ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Peut-on appeler une function déclaration avant sa définition ? Une arrow function ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Qu'est-ce que la Temporal Dead Zone ? Avec quel(s) mot(s)-clé(s) ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Expliquez les 2 phases d'exécution de JavaScript.</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Pourquoi les classes JavaScript ne sont-elles pas hoistées comme les fonctions ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 8 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Qu'est-ce que le hoisting ? Montrez un exemple."</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> Le hoisting est le mécanisme qui déplace les déclarations en haut de leur scope pendant la phase de création, avant l'exécution réelle.</li>
+<li><strong>Exemple :</strong> <code>console.log(x); var x = 5;</code> → affiche undefined (var déclarée mais pas encore initialisée). <code>greet(); function greet(){}</code> → fonctionne (function hoistée entière).</li>
+<li><strong>Cas réel :</strong> C'est pourquoi on préfère const/let — elles provoquent une ReferenceError si utilisées avant déclaration, ce qui détecte les bugs tôt plutôt que de masquer undefined.</li>
+<li><strong>Piège :</strong> Seule la déclaration est hoistée, pas l'initialisation. <code>var x = 5</code> → <code>var x</code> monte, mais <code>x = 5</code> reste en place.</li>
+</ol>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 8 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card w"><h3 class="cw">❌ "Le hoisting déplace le code vers le haut physiquement"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> C'est une métaphore. Le code source ne bouge pas. C'est le moteur JS qui scanne les déclarations en phase de création.<br>
+<strong class="cs">✅</strong> "Le moteur JS alloue les variables var en mémoire avant l'exécution, avec la valeur undefined."</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "let et const ne sont pas hoistées"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Incomplet :</strong> Elles SONT hoistées, mais dans la Temporal Dead Zone — on ne peut pas y accéder avant la déclaration.<br>
+<strong class="cs">✅</strong> "let/const sont hoistées mais en TDZ. Accéder avant la déclaration → ReferenceError."</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 8 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<pre style="font-size:0.8rem">console.log(a); // ?
+console.log(b); // ?
+console.log(c); // ?
+var a = 1;
+let b = 2;
+function c() { return 3; }</pre></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Réponses attendues</h3>
+<ul style="font-size:0.86rem">
+<li><code>a</code> → <code>undefined</code> (var hoistée, pas encore initialisée)</li>
+<li><code>b</code> → <code>ReferenceError</code> (let en TDZ)</li>
+<li><code>c</code> → <code>function c(){...}</code> (function déclaration hoistée complète)</li>
+</ul></div></div></div><div class="slide section-cover"><div class="cover-num">➡️</div>
+<div class="cover-cid">Concept 9 / 20</div><div class="cover-title">Functions vs Arrow Functions</div>
+<div class="cover-desc">Syntaxe, this, et différences sémantiques essentielles</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 9 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Deux façons de créer des fonctions</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<div class="card a"><h3 class="ca">function classique</h3>
+<pre style="font-size:0.76rem">// Déclaration
+function add(a, b) { return a + b; }
+
+// Expression
+const mul = function(a, b) {
+  return a * b;
+};
+
+// Caractéristiques:
+// ✓ Son propre this
+// ✓ Hoistée (si déclaration)
+// ✓ arguments object
+// ✓ Peut être constructeur (new)</pre></div>
+<div class="card s"><h3 class="cs">Arrow Function (ES6)</h3>
+<pre style="font-size:0.76rem">// Syntaxe complète
+const add = (a, b) => { return a + b; };
+
+// Retour implicite
+const add = (a, b) => a + b;
+
+// Un seul param → sans parens
+const double = n => n * 2;
+
+// Caractéristiques:
+// ✗ Pas de this propre (lexical)
+// ✗ Non-hoistée
+// ✗ Pas d'arguments object
+// ✗ Ne peut pas être constructeur</pre></div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 9 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">La différence cruciale : this</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<pre style="font-size:0.74rem">// FUNCTION classique — this dynamique
+const obj = {
+  name: "Alice",
+  greet: function() {
+    console.log(this.name); // "Alice" ✓
+  },
+  greetLater: function() {
+    setTimeout(function() {
+      console.log(this.name); // undefined! ✗
+      // this = window (non-strict) ou undefined
+    }, 100);
+  }
+};</pre>
+<pre style="font-size:0.74rem">// ARROW FUNCTION — this lexical
+const obj = {
+  name: "Alice",
+  greet: () => {
+    console.log(this.name); // undefined! ✗
+    // Arrow hérite this du contexte englobant
+  },
+  greetLater: function() {
+    setTimeout(() => {
+      console.log(this.name); // "Alice" ✓
+      // Arrow hérite this de greetLater
+    }, 100);
+  }
+};</pre>
+</div>
+<div class="ql">💡 <strong>Règle :</strong> Arrow pour les callbacks (map, filter, setTimeout). Function classique pour les méthodes d'objets et constructeurs.</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 9 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Contexte this selon le type de fonction</div></div></div>
+<div class="slide-body">
+<div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Comment <code>this</code> est résolu</div>
+<div class="cols2" style="gap:20px">
+<div>
+<div style="color:var(--accent2);font-weight:700;font-size:0.82rem;margin-bottom:8px">function() {} → this DYNAMIQUE</div>
+<div class="anode s" style="display:block;margin:3px;font-size:0.75rem">obj.method() → this = obj</div>
+<div class="anode s" style="display:block;margin:3px;font-size:0.75rem">func() → this = window/undefined</div>
+<div class="anode s" style="display:block;margin:3px;font-size:0.75rem">new Func() → this = nouvelle instance</div>
+<div class="anode s" style="display:block;margin:3px;font-size:0.75rem">func.call(ctx) → this = ctx</div>
+</div>
+<div>
+<div style="color:var(--accent);font-weight:700;font-size:0.82rem;margin-bottom:8px">() =&gt; {} → this LEXICAL</div>
+<div class="anode a" style="display:block;margin:3px;font-size:0.75rem">Hérite TOUJOURS du scope englobant</div>
+<div class="anode a" style="display:block;margin:3px;font-size:0.75rem">Ignoré par .call/.apply/.bind</div>
+<div class="anode a" style="display:block;margin:3px;font-size:0.75rem">Ne peut PAS être constructeur</div>
+<div class="anode a" style="display:block;margin:3px;font-size:0.75rem">Idéal pour callbacks et closures</div>
+</div>
+</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 9 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> Syntaxe arrow function, retour implicite, différences syntaxiques</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> this lexical vs dynamique, quand utiliser l'un vs l'autre, callbacks avec arrow</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Absence arguments object, pas de constructeur, bind/call/apply inefficaces sur arrow</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 9 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="qrow"><span>Quelle est la syntaxe d'une arrow function avec un seul paramètre ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Qu'est-ce que le retour implicite dans une arrow function ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Quelle est LA différence principale entre function et arrow function ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Pourquoi utiliser une arrow function dans un <code>setTimeout</code> dans une méthode objet ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Peut-on utiliser une arrow function comme constructeur ? Pourquoi ?</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Que fait <code>.bind(this)</code> sur une arrow function ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 9 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Quelle est la différence entre function et arrow function ?"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> Function classique a son propre <code>this</code> déterminé à l'appel. Arrow function hérite <code>this</code> du scope où elle est définie (this lexical).</li>
+<li><strong>Exemple :</strong> Dans <code>setTimeout(function(){this.x}, 0)</code> → this est window. Avec arrow : <code>setTimeout(() => this.x, 0)</code> → this de la fonction englobante.</li>
+<li><strong>Cas réel :</strong> Pour les méthodes d'objets, j'utilise function classique. Pour les callbacks (map, filter, setTimeout dans une méthode), j'utilise arrow pour hériter le this correct.</li>
+<li><strong>Piège :</strong> Définir une méthode objet comme arrow function → this ne sera pas l'objet mais le contexte extérieur.</li>
+</ol>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 9 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card w"><h3 class="cw">❌ "Arrow function c'est juste une syntaxe plus courte"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Incomplet :</strong> La différence de this est sémantique, pas juste syntaxique. Les deux ne sont pas interchangeables.<br>
+<strong class="cs">✅</strong> Mentionner impérativement la différence de this, l'absence d'arguments object, et l'impossibilité d'être constructeur.</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ Méthode objet définie avec arrow function</h3>
+<pre style="font-size:0.76rem">const user = {
+  name: "Alice",
+  greet: () => console.log(this.name) // FAUX! this ≠ user
+};</pre>
+<p style="font-size:0.85rem"><strong class="cs">✅ Correction :</strong> Les méthodes qui utilisent <code>this</code> doivent être des function classiques.</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 9 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card g"><h3 class="cg">🎭 Jury — Code Review :</h3>
+<pre style="font-size:0.78rem">class Timer {
+  constructor() { this.count = 0; }
+  start() {
+    setInterval(function() {
+      this.count++; // bug!
+      console.log(this.count);
+    }, 1000);
+  }
+}</pre></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attendu</h3>
+<ul style="font-size:0.86rem"><li>Identifier le bug : <code>this</code> dans function = window, pas l'instance</li>
+<li>Corriger avec arrow function : <code>setInterval(() => { this.count++; }, 1000)</code></li>
+<li>Alternative : <code>const self = this;</code> ou <code>.bind(this)</code></li></ul></div></div></div><div class="slide section-cover"><div class="cover-num">🎭</div>
+<div class="cover-cid">Concept 10 / 20</div><div class="cover-title">Fonctions anonymes</div>
+<div class="cover-desc">Fonctions sans nom — callbacks, expressions et closures</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 10 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition et usages</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<div class="card a"><h3 class="ca">📖 Définition</h3>
+<p style="font-size:0.88rem">Une <strong>fonction anonyme</strong> est une fonction sans identifiant (nom). Elle est définie à la volée et généralement assignée à une variable ou passée comme argument.</p>
+<pre style="font-size:0.74rem">// ← pas de nom entre function et ()
+const greet = function() {
+  return "Hello";
+};
+// Passée en argument (callback)
+setTimeout(function() {
+  console.log("delayed");
+}, 1000);</pre></div>
+<div class="card g"><h3 class="cg">📌 Usages courants</h3>
+<ul style="font-size:0.87rem">
+<li>Callbacks : <code>arr.map(function(x) {...})</code></li>
+<li>IIFE : <code>(function(){...})()</code></li>
+<li>Event handlers : <code>btn.onclick = function(){}</code></li>
+<li>Fonctions d'ordre supérieur</li>
+<li>Arrow functions sont des anonymes ES6</li>
+</ul></div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 10 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Named vs Anonymous</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<pre style="font-size:0.75rem">// NOMMÉE — meilleur pour le debug
+function greet(name) {
+  return `Hello ${name}`;
+}
+// Stack trace: "at greet (app.js:2)"
+
+const double = function doubleNum(n) {
+  return n * 2; // nom = doubleNum
+};
+// Stack trace: "at doubleNum (app.js:6)"
+
+// IIFE (Immediately Invoked)
+(function() {
+  const x = 10; // isolée du global
+  console.log(x);
+})();</pre>
+<pre style="font-size:0.75rem">// ANONYME — debug plus difficile
+const greet = function(name) {
+  return `Hello ${name}`;
+};
+// Stack trace: "at &lt;anonymous&gt;"
+
+// Arrow (toujours anonyme)
+const add = (a, b) => a + b;
+
+// Callback anonyme
+[1,2,3].forEach(function(item) {
+  console.log(item); // anonyme
+});
+
+// vs nommée (mieux pour debug)
+[1,2,3].forEach(function logItem(item) {
+  console.log(item);
+});</pre>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 10 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">IIFE — isolation du scope</div></div></div>
+<div class="slide-body">
+<div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">IIFE (Immediately Invoked Function Expression) — Pattern pré-ES6</div>
+<pre style="font-size:0.78rem;text-align:left;background:var(--code-bg);border-radius:8px;padding:14px">// Sans IIFE — pollue le scope global
+var counter = 0;  // ← accessible partout!
+
+// Avec IIFE — scope isolé
+(function() {
+  var counter = 0;  // ← uniquement dans la IIFE
+  
+  function increment() { counter++; }
+  function getCount() { return counter; }
+  
+  window.myCounter = { increment, getCount }; // expose API publique
+})();
+
+// Moderne : on utilise les modules ES6 à la place
+// export { increment, getCount };</pre>
+<div style="font-size:0.78rem;color:var(--muted);margin-top:8px">Les parenthèses extérieures () transforment la déclaration en expression → immédiatement invocable</div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 10 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> Fonction sans nom, assignée à une variable ou passée en callback. Arrow = anonyme.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> IIFE et son utilité, named function expressions pour le debug, callbacks.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Première classe (first-class functions), fonctions d'ordre supérieur, currying.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 10 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="qrow"><span>Qu'est-ce qu'une fonction anonyme ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Différence entre fonction nommée et anonyme dans un stack trace ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Qu'est-ce qu'une IIFE ? À quoi sert-elle ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Pourquoi dit-on que les fonctions sont "first-class citizens" en JS ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Qu'est-ce qu'une fonction d'ordre supérieur ? Donnez 3 exemples natifs.</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Expliquez le concept de currying avec un exemple.</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 10 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Qu'est-ce qu'une fonction anonyme et quand l'utiliser ?"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> Fonction sans nom, souvent assignée à une variable ou passée directement comme argument. Les arrow functions sont des fonctions anonymes ES6.</li>
+<li><strong>Exemple :</strong> <code>[1,2,3].map(x => x * 2)</code> — l'arrow est une anonyme passée en callback. <code>const double = function(n) { return n*2 }</code> — anonyme assignée.</li>
+<li><strong>Cas réel :</strong> Toutes mes callbacks sont des fonctions anonymes (arrow). Pour les fonctions importantes réutilisables, je les nomme pour le debugging (stack trace lisible).</li>
+<li><strong>Piège :</strong> Une anonyme dans un stack trace apparaît comme <code>&lt;anonymous&gt;</code> — difficile à déboguer. Named function expression permet d'avoir un nom dans les traces.</li>
+</ol>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 10 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card w"><h3 class="cw">❌ "Une fonction anonyme n'a pas de paramètres"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> Anonyme = sans nom, pas sans paramètres. <code>function(a, b) { return a+b }</code> est anonyme avec 2 params.<br>
+<strong class="cs">✅</strong> "Anonyme signifie pas d'identifiant — le nombre de paramètres est indépendant."</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "Les arrow functions sont nommées parce qu'elles ont une variable"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> La variable est un conteneur, pas le nom de la fonction. La fonction elle-même reste anonyme.<br>
+<strong class="cs">✅</strong> <code>const fn = () => {}</code> — fn est une variable. La fonction est anonyme (fn.name = "fn" en ES6 mais c'est inféré).</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 10 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle"></div></div></div>
+<div class="slide-body">
+<div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<p style="font-size:0.9rem"><em>"Dans votre code vous utilisez beaucoup de .map() et .filter(). Les callbacks que vous passez sont quoi exactement ?"</em></p></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attendu</h3>
+<ul style="font-size:0.86rem"><li>Ce sont des fonctions anonymes (arrow le plus souvent)</li>
+<li>JavaScript traite les fonctions comme des valeurs (first-class)</li>
+<li>On peut les passer en argument, les retourner, les assigner</li></ul></div>
+<div class="ql" style="margin-top:10px">💬 <strong>Réponse :</strong> "Ce sont des fonctions anonymes, souvent écrites en arrow function. En JS, les fonctions sont des valeurs comme les autres — on peut les passer en argument à map() qui les appellera pour chaque élément du tableau."</div></div></div><div class="slide section-cover"><div class="cover-num">🔑</div>
+<div class="cover-cid">Concept 11 / 20</div><div class="cover-title">Le mot-clé this</div>
+<div class="cover-desc">Le contexte d'exécution dynamique de JavaScript</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 11 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition & Enjeux</div></div></div>
+<div class="slide-body"><div class="cols2">
+<div class="card a"><h3 class="ca">📖 this — 4 règles</h3>
+<ol style="font-size:0.86rem;padding-left:16px">
+<li><strong>Méthode :</strong> this = l'objet appelant</li>
+<li><strong>Fonction seule :</strong> this = window (ou undefined en strict)</li>
+<li><strong>new :</strong> this = nouvelle instance</li>
+<li><strong>call/apply/bind :</strong> this = contexte fourni</li>
+</ol></div>
+<div class="card g"><h3 class="cg">⚠️ Arrow function</h3>
+<p style="font-size:0.86rem">Les arrow functions n'ont PAS leur propre this.<br>Elles héritent du this du scope englobant (this lexical).</p>
+<div class="ql q" style="margin-top:8px">🎤 Jury : "Que vaut this dans une arrow function ?"</div>
+</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 11 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemple concret</div></div></div>
+<div class="slide-body"><div class="cols2">
+<pre style="font-size:0.75rem">// Règle 1: méthode
+const obj = {
+  name: "Alice",
+  greet() { return this.name; } // "Alice"
+};
+
+// Règle 2: fonction seule
+function test() { return this; }
+test(); // window ou undefined
+
+// Règle 3: new
+function Person(n) { this.name = n; }
+const p = new Person("Bob");
+p.name; // "Bob"</pre>
+<pre style="font-size:0.75rem">// Règle 4: call/apply/bind
+function greet() {
+  return `Hello ${this.name}`;
+}
+const ctx = { name: "Charlie" };
+greet.call(ctx);    // "Hello Charlie"
+greet.apply(ctx);   // "Hello Charlie"
+const bound = greet.bind(ctx);
+bound();            // "Hello Charlie"
+
+// Arrow hérite this
+const obj2 = {
+  name: "Dan",
+  later() {
+    setTimeout(() => console.log(this.name), 0);
+  } // Arrow hérite this de later()
+};</pre></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 11 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Visualisation</div></div></div>
+<div class="slide-body"><div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Les 4 règles de this — ordre de priorité</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="anode w" style="text-align:left;display:block">🔴 PRIORITÉ 1: new → this = nouvelle instance créée</div>
+<div class="anode g" style="text-align:left;display:block">🟡 PRIORITÉ 2: call/apply/bind → this = contexte explicite</div>
+<div class="anode s" style="text-align:left;display:block">🟢 PRIORITÉ 3: méthode obj.fn() → this = obj</div>
+<div class="anode a" style="text-align:left;display:block">🔵 PRIORITÉ 4: fonction seule → this = window/undefined</div>
+</div>
+<div style="margin-top:10px;font-size:0.78rem;color:var(--muted)">Arrow funcs: aucune règle ci-dessus ne s'applique → héritent lexicalement</div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 11 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body"><div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> this dans une méthode = l'objet. this dans une fonction seule = window.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Les 4 règles. call/apply/bind. Arrow n'a pas de this propre.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Ordre de priorité des règles. Strict mode. Perte de contexte et solutions.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 11 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">Classées par niveau</div></div></div>
+<div class="slide-body"><div class="qrow"><span>Que vaut <code>this</code> dans une méthode d'objet ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Que vaut <code>this</code> dans une arrow function ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Différence entre <code>.call()</code>, <code>.apply()</code> et <code>.bind()</code> ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Pourquoi perd-on le contexte <code>this</code> dans un callback ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Expliquez les 4 règles de this et leur ordre de priorité.</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Que se passe-t-il si on appelle <code>.bind()</code> sur une arrow function ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 11 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body"><div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Expliquez le mot-clé this en JavaScript"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> this est une référence au contexte d'exécution d'une fonction. Sa valeur dépend de comment la fonction est appelée, pas où elle est définie.</li>
+<li><strong>Exemple :</strong> <code>obj.greet()</code> → this = obj. <code>greet()</code> seul → this = window. <code>greet.call(ctx)</code> → this = ctx.</li>
+<li><strong>Cas réel :</strong> Dans mes event handlers, je passe parfois <code>.bind(this)</code> pour préserver le contexte, ou j'utilise arrow functions qui héritent lexicalement.</li>
+<li><strong>Piège :</strong> Destructurer une méthode perd le contexte : <code>const {greet} = obj; greet();</code> → this ≠ obj.</li>
+</ol></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 11 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle">Erreurs de candidats</div></div></div>
+<div class="slide-body"><div class="card w"><h3 class="cw">❌ "this c'est toujours l'objet courant"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> Depends on how the function is called. En strict mode, this d'une fonction seule est undefined.<br>
+<strong class="cs">✅</strong> "this dépend du contexte d'appel : méthode, new, call/bind, ou fonction seule."</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "bind() change this en permanence pour toujours"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> bind() crée une NOUVELLE fonction avec this fixé. La fonction originale reste inchangée.<br>
+<strong class="cs">✅</strong> <code>const fn2 = fn.bind(ctx)</code> — fn2 est nouvelle, fn est intacte.</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 11 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle">Scénario réel</div></div></div>
+<div class="slide-body"><div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<pre style="font-size:0.78rem">const user = {
+  name: "Alice",
+  greetAfter: function() {
+    setTimeout(function() {
+      console.log("Hello " + this.name);
+    }, 500);
+  }
+};
+user.greetAfter(); // ?</pre></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attendu</h3>
+<ul style="font-size:0.86rem"><li>Affiche "Hello undefined" — this dans setTimeout function = window</li>
+<li>Proposer 3 solutions : arrow function, <code>const self = this</code>, <code>.bind(this)</code></li></ul></div></div></div><div class="slide section-cover"><div class="cover-num">🔒</div>
+<div class="cover-cid">Concept 12 / 20</div><div class="cover-title">Closures</div>
+<div class="cover-desc">Fonctions qui se souviennent de leur environnement</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 12 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition & Enjeux</div></div></div>
+<div class="slide-body"><div class="cols2">
+<div class="card a"><h3 class="ca">📖 Définition</h3>
+<p style="font-size:0.88rem">Une <strong>closure</strong> est une fonction qui <strong>capture et mémorise</strong> les variables de son scope extérieur, même après que ce scope ait terminé son exécution.<br><br>En JS, toute fonction crée une closure avec son environnement lexical.</p></div>
+<div class="card g"><h3 class="cg">⚠️ Pourquoi c'est important</h3>
+<ul style="font-size:0.87rem">
+<li>Variables privées en JS</li>
+<li>Factory functions</li>
+<li>Mémoization</li>
+<li>Module pattern (avant ES6)</li>
+<li>Callbacks et événements</li></ul></div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 12 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemple concret</div></div></div>
+<div class="slide-body"><div class="cols2">
+<pre style="font-size:0.74rem">// Closure basique
+function makeCounter() {
+  let count = 0; // variable capturée
+  return function() {
+    count++;
+    return count;
+  };
+}
+const counter = makeCounter();
+counter(); // 1
+counter(); // 2
+counter(); // 3
+// count existe encore grâce à la closure!
+
+// Deux compteurs indépendants
+const c1 = makeCounter(); // count=0
+const c2 = makeCounter(); // count=0 séparé</pre>
+<pre style="font-size:0.74rem">// Closure = variable privée
+function BankAccount(initial) {
+  let balance = initial; // ← privée!
+  
+  return {
+    deposit(n) { balance += n; },
+    withdraw(n) { balance -= n; },
+    getBalance() { return balance; }
+  };
+}
+const acc = BankAccount(100);
+acc.deposit(50);
+acc.getBalance(); // 150
+acc.balance; // undefined (privée!)
+
+// Factory function avec closure
+const multiply = n => x => x * n;
+const triple = multiply(3);
+triple(5); // 15</pre></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 12 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Visualisation</div></div></div>
+<div class="slide-body"><div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Visualisation — La closure "ferme sur" son environnement</div>
+<pre style="font-size:0.78rem;text-align:left">function makeAdder(x) {
+  // x est dans l'environnement lexical
+  return function(y) {
+    return x + y; // ← x est capturé (closé)
+  };
+}
+//        ┌─────────────────────────────┐
+//        │ Environnement de makeAdder  │
+//        │  x = 5                      │
+//        │  ┌──────────────────────┐   │
+//        │  │ function(y) {        │   │
+//        │  │   return x + y;  ←──┼───┤ (accès à x)
+//        │  │ }                    │   │
+//        │  └──────────────────────┘   │
+//        └─────────────────────────────┘
+const add5 = makeAdder(5);
+add5(3); // 8 — x=5 toujours accessible</pre>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 12 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body"><div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> Une fonction qui accède à des variables de son scope parent après son retour.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Compteurs, variables privées, factory functions, module pattern.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Environnement lexical, closures en boucle (bug var), mémoisation.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 12 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">Classées par niveau</div></div></div>
+<div class="slide-body"><div class="qrow"><span>Qu'est-ce qu'une closure en JavaScript ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Créez un compteur en utilisant une closure.</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Comment les closures permettent-elles de créer des variables privées ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Expliquez le bug des closures dans les boucles avec var.</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Qu'est-ce que l'environnement lexical ? Son lien avec les closures ?</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Implémentez une fonction de mémoisation (cache de résultats) avec closure.</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 12 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body"><div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Qu'est-ce qu'une closure ? Donnez un exemple."</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> Une closure est une fonction qui "se souvient" des variables de son scope parent, même après que la fonction parente ait terminé son exécution.</li>
+<li><strong>Exemple :</strong> <code>function makeCounter(){ let n=0; return () => ++n; }</code> → la fonction retournée garde accès à n grâce à la closure.</li>
+<li><strong>Cas réel :</strong> J'utilise les closures pour créer des compteurs d'instances, des variables privées, et des event handlers qui mémorisent leur contexte.</li>
+<li><strong>Piège :</strong> Closures dans des boucles for avec var — toutes les callbacks partagent la même référence à i. Solution : let ou IIFE.</li>
+</ol></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 12 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle">Erreurs de candidats</div></div></div>
+<div class="slide-body"><div class="card w"><h3 class="cw">❌ "Une closure c'est une fonction dans une fonction"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Incomplet :</strong> La structure imbriquée n'est que le mécanisme. L'essentiel c'est la capture de variables du scope parent.<br>
+<strong class="cs">✅</strong> "Une closure capture l'environnement lexical au moment de sa création et y a accès même après."</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "Les closures causent des fuites mémoire"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Incomplet :</strong> Potentiellement vrai si mal gérées (grandes structures capturées), mais c'est une utilisation normale et nécessaire.<br>
+<strong class="cs">✅</strong> "Les closures maintiennent des références — important d'éviter de capturer inutilement de grandes structures."</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 12 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle">Scénario réel</div></div></div>
+<div class="slide-body"><div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<p style="font-size:0.9rem"><em>"Implémentez une fonction <code>createMultiplier(n)</code> qui retourne une fonction multipliant son argument par n."</em></p></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attendu</h3>
+<pre style="font-size:0.78rem">const createMultiplier = n => x => x * n;
+// ou function classique
+function createMultiplier(n) {
+  return function(x) { return x * n; };
+}
+const double = createMultiplier(2);
+const triple = createMultiplier(3);
+double(5);  // 10
+triple(4);  // 12</pre>
+<p style="font-size:0.85rem">Expliquer : n est capturé par la closure — chaque appel crée un environnement distinct.</p></div></div></div><div class="slide section-cover"><div class="cover-num">🎪</div>
+<div class="cover-cid">Concept 13 / 20</div><div class="cover-title">Execution Context</div>
+<div class="cover-desc">Call stack, scope chain et le moteur JS</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 13 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition & Enjeux</div></div></div>
+<div class="slide-body"><div class="cols2">
+<div class="card a"><h3 class="ca">📖 Définition</h3>
+<p style="font-size:0.87rem">Un <strong>Execution Context (EC)</strong> est l'environnement dans lequel du code JavaScript est évalué et exécuté. Il contient :<br>
+• <strong>Variable Environment</strong><br>• <strong>Scope Chain</strong><br>• <strong>this binding</strong><br><br>
+3 types : Global EC, Function EC, Eval EC</p></div>
+<div class="card g"><h3 class="cg">📚 Call Stack</h3>
+<p style="font-size:0.87rem">La <strong>pile d'appels</strong> gère les EC. Chaque appel de fonction empile un nouvel EC. Quand la fonction retourne, l'EC est dépilé.<br><br>
+En cas de récursion infinie → <strong>Stack Overflow!</strong></p></div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 13 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemple concret</div></div></div>
+<div class="slide-body"><div class="cols2">
+<pre style="font-size:0.74rem">function multiply(a, b) {
+  return a * b;          // 3
+}
+function square(n) {
+  return multiply(n, n); // 2
+}
+function main() {
+  const result = square(4); // 1
+  console.log(result);
+}
+main(); // 16
+
+// CALL STACK timeline:
+// 1. Global EC créé
+// 2. main() → EC main empilé
+// 3. square(4) → EC square empilé
+// 4. multiply(4,4) → EC multiply empilé
+// 5. multiply retourne → dépilé
+// 6. square retourne → dépilé
+// 7. main retourne → dépilé</pre>
+<div class="abox">
+<div style="font-size:0.78rem;margin-bottom:8px;color:var(--muted)">État du call stack</div>
+<div class="anode w" style="display:block;margin:3px">multiply(4,4) ← TOP</div>
+<div class="anode g" style="display:block;margin:3px">square(4)</div>
+<div class="anode s" style="display:block;margin:3px">main()</div>
+<div class="anode a" style="display:block;margin:3px">Global EC ← BOTTOM</div>
+</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 13 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Visualisation</div></div></div>
+<div class="slide-body"><div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Création d'un Execution Context — 2 phases</div>
+<div class="cols2" style="gap:16px">
+<div>
+<div style="color:var(--accent2);font-weight:700;font-size:0.82rem;margin-bottom:8px">Phase Création</div>
+<div class="anode s" style="display:block;margin:3px;font-size:0.75rem">1. Variable Environment</div>
+<div class="anode s" style="display:block;margin:3px;font-size:0.75rem">2. Scope Chain établie</div>
+<div class="anode s" style="display:block;margin:3px;font-size:0.75rem">3. this binding résolu</div>
+<div class="anode s" style="display:block;margin:3px;font-size:0.75rem">4. Hoisting des vars/funcs</div>
+</div>
+<div>
+<div style="color:var(--accent);font-weight:700;font-size:0.82rem;margin-bottom:8px">Phase Exécution</div>
+<div class="anode a" style="display:block;margin:3px;font-size:0.75rem">Code exécuté ligne par ligne</div>
+<div class="anode a" style="display:block;margin:3px;font-size:0.75rem">Variables initialisées</div>
+<div class="anode a" style="display:block;margin:3px;font-size:0.75rem">Fonctions appelées → new EC</div>
+<div class="anode a" style="display:block;margin:3px;font-size:0.75rem">Return → EC dépilé</div>
+</div>
+</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 13 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body"><div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> Le call stack gère l'ordre d'exécution. Chaque fonction = un nouveau contexte.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> 2 phases de création. Scope chain. Stack Overflow. Visualiser la pile mentalement.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Variable Environment vs Lexical Environment. Relation avec le hoisting et les closures.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 13 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">Classées par niveau</div></div></div>
+<div class="slide-body"><div class="qrow"><span>Qu'est-ce qu'un Execution Context ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Qu'est-ce que le call stack ? Donnez un exemple.</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Combien d'Execution Contexts y a-t-il si on a 3 fonctions imbriquées ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Qu'est-ce qu'un Stack Overflow en JavaScript ? Comment l'éviter ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Expliquez les 2 phases de création d'un Execution Context.</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Quelle est la relation entre EC, scope chain et closures ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 13 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body"><div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Qu'est-ce que le call stack ? Comment fonctionne-t-il ?"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> Le call stack est une structure LIFO qui gère les Execution Contexts. Chaque appel de fonction empile un EC, le return le dépile.</li>
+<li><strong>Exemple :</strong> <code>main() → square() → multiply()</code> → 4 ECs empilés (global + 3). multiply retourne d'abord, puis square, puis main.</li>
+<li><strong>Cas réel :</strong> Dans Chrome DevTools, l'onglet Sources montre le call stack en temps réel pendant le debugging.</li>
+<li><strong>Piège :</strong> Stack Overflow = récursion infinie (fonction qui s'appelle sans condition d'arrêt). L'erreur RangeError: Maximum call stack size exceeded.</li>
+</ol></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 13 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle">Erreurs de candidats</div></div></div>
+<div class="slide-body"><div class="card w"><h3 class="cw">❌ "Le call stack c'est la mémoire de JavaScript"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> Le call stack gère l'ordre d'exécution. La mémoire (variables, objets) est gérée par le heap.<br>
+<strong class="cs">✅</strong> "Stack = pile d'exécution. Heap = allocation mémoire des objets."</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "Un Execution Context c'est une fonction"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Incomplet :</strong> Un EC est l'environnement créé pour exécuter une fonction. Il contient variables, scope chain, et this.<br>
+<strong class="cs">✅</strong> "Un EC est créé pour CHAQUE invocation de fonction, pas juste pour la définition."</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 13 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle">Scénario réel</div></div></div>
+<div class="slide-body"><div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<p style="font-size:0.9rem"><em>"Expliquez ce qui se passe dans le moteur lorsque ce code s'exécute :"</em></p>
+<pre style="font-size:0.78rem">function fact(n) {
+  if (n &lt;= 1) return 1;
+  return n * fact(n-1);
+}
+console.log(fact(5));</pre></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attendu</h3>
+<ul style="font-size:0.86rem">
+<li>fact(5) → fact(4) → fact(3) → fact(2) → fact(1) : 5 ECs empilés</li>
+<li>fact(1) retourne 1 : premier dépilage</li>
+<li>Remonte la chaîne : 1*2=2, 2*3=6, 6*4=24, 24*5=120</li>
+<li>Mentionner le risque Stack Overflow avec n grand</li></ul></div></div></div><div class="slide section-cover"><div class="cover-num">🔁</div>
+<div class="cover-cid">Concept 14 / 20</div><div class="cover-title">Single Thread & Event Loop</div>
+<div class="cover-desc">L'asynchronisme de JavaScript expliqué</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 14 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition & Enjeux</div></div></div>
+<div class="slide-body"><div class="cols2">
+<div class="card a"><h3 class="ca">📖 JavaScript est Single Thread</h3>
+<p style="font-size:0.87rem">JS n'a qu'<strong>un seul thread d'exécution</strong> — une chose à la fois. Mais il gère l'asynchronisme grâce à :<br>
+• <strong>Call Stack</strong> (code synchrone)<br>
+• <strong>Web APIs</strong> (timers, fetch, DOM events)<br>
+• <strong>Callback Queue</strong> (file d'attente)<br>
+• <strong>Event Loop</strong> (coordinateur)</p></div>
+<div class="card g"><h3 class="cg">🔄 Mission de l'Event Loop</h3>
+<p style="font-size:0.87rem">L'Event Loop surveille en permanence : si le <strong>call stack est vide</strong>, il prend la prochaine tâche de la callback queue et l'empile.<br><br>C'est pourquoi <code>setTimeout(fn, 0)</code> s'exécute APRÈS le code synchrone.</p></div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 14 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemple concret</div></div></div>
+<div class="slide-body"><pre style="font-size:0.75rem">console.log("1");           // sync → stack → exécuté
+setTimeout(() => {
+  console.log("2");         // async → Web API → queue
+}, 0);
+console.log("3");           // sync → stack → exécuté
+
+// Output: 1, 3, 2
+// Explication:
+// 1. "1" → call stack direct
+// 2. setTimeout → délégué aux Web APIs (même 0ms!)
+// 3. "3" → call stack direct
+// 4. Stack est vide → Event Loop prend "2" de la queue
+// 5. "2" → call stack → exécuté
+
+Promise.resolve("P").then(v => console.log(v));
+console.log("sync");
+// Output: "sync", "P"  (microtask queue = prioritaire!)</pre></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 14 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Visualisation</div></div></div>
+<div class="slide-body"><div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Architecture Event Loop — vue complète</div>
+<div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+<div style="text-align:center">
+<div style="color:var(--accent2);font-weight:700;font-size:0.8rem;margin-bottom:6px">CALL STACK</div>
+<div class="anode s" style="display:block;margin:3px">fn1()</div>
+<div class="anode s" style="display:block;margin:3px">Global</div>
+</div>
+<div style="display:flex;flex-direction:column;justify-content:center">
+<div style="color:var(--muted);font-size:0.75rem;text-align:center">Event<br>Loop<br>↕↔</div>
+</div>
+<div style="text-align:center">
+<div style="color:var(--accent);font-weight:700;font-size:0.8rem;margin-bottom:6px">WEB APIs</div>
+<div class="anode a" style="display:block;margin:3px">setTimeout</div>
+<div class="anode a" style="display:block;margin:3px">fetch()</div>
+<div class="anode a" style="display:block;margin:3px">DOM events</div>
+</div>
+<div style="display:flex;flex-direction:column;justify-content:center"><span class="arr">→</span></div>
+<div style="text-align:center">
+<div style="color:var(--gold);font-weight:700;font-size:0.8rem;margin-bottom:6px">QUEUES</div>
+<div class="anode g" style="display:block;margin:3px">Microtask (Promises)</div>
+<div class="anode g" style="display:block;margin:3px">Macrotask (setTimeout)</div>
+</div>
+</div>
+<div style="font-size:0.75rem;color:var(--muted);margin-top:10px">Microtasks (Promises) ont la priorité sur les macrotasks (setTimeout)</div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 14 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body"><div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> JS est single thread. setTimeout ne bloque pas. L'Event Loop gère la file d'attente.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Call stack + Web APIs + callback queue. setTimeout(fn,0) passe après le sync. Microtasks vs macrotasks.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Microtask queue (Promises) vs macrotask (setTimeout). requestAnimationFrame. Blocking the main thread.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 14 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">Classées par niveau</div></div></div>
+<div class="slide-body"><div class="qrow"><span>JavaScript est-il single thread ou multi thread ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Qu'est-ce que l'Event Loop ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Expliquez l'ordre d'exécution : sync → setTimeout → Promise.</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Pourquoi <code>setTimeout(fn, 0)</code> ne s'exécute pas immédiatement ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Différence entre microtask queue et macrotask queue ?</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Comment éviter de bloquer le main thread avec du code lourd ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 14 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body"><div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Expliquez l'Event Loop JavaScript"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> L'Event Loop est le mécanisme qui permet à JS single thread de gérer l'asynchronisme. Il surveille le call stack et la callback queue.</li>
+<li><strong>Exemple :</strong> <code>setTimeout(fn, 0)</code> délègue fn aux Web APIs, puis la met en queue — elle ne s'exécute qu'une fois le stack vide.</li>
+<li><strong>Cas réel :</strong> Dans mon code React, les appels fetch() sont asynchrones — l'UI reste réactive pendant que les données chargent, grâce à l'Event Loop.</li>
+<li><strong>Piège :</strong> Les Promises (microtasks) ont la priorité sur setTimeout (macrotask) — ordre: sync → microtasks → macrotasks.</li>
+</ol></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 14 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle">Erreurs de candidats</div></div></div>
+<div class="slide-body"><div class="card w"><h3 class="cw">❌ "setTimeout(fn, 0) s'exécute immédiatement puisque 0ms"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> Le 0ms est le délai minimum, pas le délai réel. fn est mise en macrotask queue et s'exécute APRÈS tout le code synchrone.<br>
+<strong class="cs">✅</strong> "setTimeout(fn,0) garantit seulement que fn s'exécutera après le code sync actuel."</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "JS est multi-thread car il fait plusieurs choses en même temps"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> Les Web APIs (timers, fetch) s'exécutent hors du thread JS, mais le code JS lui-même est single thread.<br>
+<strong class="cs">✅</strong> "JS est single thread mais délègue les tâches async aux APIs du navigateur."</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 14 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle">Scénario réel</div></div></div>
+<div class="slide-body"><div class="card g"><h3 class="cg">🎭 Jury — Prédire l'output :</h3>
+<pre style="font-size:0.78rem">console.log("A");
+setTimeout(() => console.log("B"), 0);
+Promise.resolve().then(() => console.log("C"));
+console.log("D");</pre></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attendu : A, D, C, B</h3>
+<ul style="font-size:0.86rem">
+<li>A, D → synchrone → call stack immédiat</li>
+<li>C → microtask (Promise.then) → prioritaire sur macrotask</li>
+<li>B → macrotask (setTimeout) → après les microtasks</li></ul></div></div></div><div class="slide section-cover"><div class="cover-num">⏳</div>
+<div class="cover-cid">Concept 15 / 20</div><div class="cover-title">Async JS</div>
+<div class="cover-desc">Callbacks → Promises → Async/Await</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 15 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition & Enjeux</div></div></div>
+<div class="slide-body"><div class="cols3">
+<div class="card w"><h3 class="cw">😰 Callbacks</h3>
+<ul style="font-size:0.82rem"><li>Première approche</li><li>Callback hell</li><li>Difficile à lire</li><li>Error handling manuel</li></ul></div>
+<div class="card a"><h3 class="ca">🔶 Promises (ES6)</h3>
+<ul style="font-size:0.82rem"><li>États: pending/fulfilled/rejected</li><li>.then()/.catch()/.finally()</li><li>Chaînable</li><li>Promise.all/race</li></ul></div>
+<div class="card s"><h3 class="cs">✨ Async/Await (ES2017)</h3>
+<ul style="font-size:0.82rem"><li>Syntaxe synchrone</li><li>try/catch pour les erreurs</li><li>Lisible</li><li>Toujours des Promises</li></ul></div>
+</div>
+<div class="ql">💡 async/await est du sucre syntaxique sur les Promises — dessous, c'est la même chose.</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 15 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemple concret</div></div></div>
+<div class="slide-body"><pre style="font-size:0.73rem">// 😰 CALLBACKS (callback hell)
+getUser(id, function(user) {
+  getPosts(user.id, function(posts) {
+    getComments(posts[0].id, function(comments) {
+      console.log(comments); // pyramide de la mort!
+    }, handleError);
+  }, handleError);
+}, handleError);
+
+// 🔶 PROMISES
+getUser(id)
+  .then(user => getPosts(user.id))
+  .then(posts => getComments(posts[0].id))
+  .then(comments => console.log(comments))
+  .catch(err => console.error(err));
+
+// ✨ ASYNC/AWAIT
+async function loadData(id) {
+  try {
+    const user = await getUser(id);
+    const posts = await getPosts(user.id);
+    const comments = await getComments(posts[0].id);
+    return comments;
+  } catch (err) {
+    console.error(err);
+  }
+}</pre></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 15 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Visualisation</div></div></div>
+<div class="slide-body"><div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">États d'une Promise</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap">
+<div class="anode a">⏳ PENDING<br><span style="font-size:0.68rem;font-weight:400">En attente</span></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span class="arr">→ resolve() →</span>
+<span class="arr">→ reject()  →</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="anode s">✅ FULFILLED<br><span style="font-size:0.68rem;font-weight:400">.then(val)</span></div>
+<div class="anode w">❌ REJECTED<br><span style="font-size:0.68rem;font-weight:400">.catch(err)</span></div>
+</div>
+</div>
+<pre style="font-size:0.76rem;margin-top:12px">// Créer une Promise
+const p = new Promise((resolve, reject) => {
+  fetch('/api/data')
+    .then(r => r.json())
+    .then(data => resolve(data))
+    .catch(err => reject(err));
+});
+
+// Promise.all — parallèle
+const [users, posts] = await Promise.all([getUsers(), getPosts()]);</pre>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 15 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body"><div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> async/await pour lire du code async. try/catch pour les erreurs. await stop l'exécution dans la fonction.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> États des Promises. .then/.catch. Promise.all vs Promise.allSettled. async = retourne une Promise.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Microtask queue. Promise chaining vs async/await. Gestion d'erreurs avancée.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 15 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">Classées par niveau</div></div></div>
+<div class="slide-body"><div class="qrow"><span>Qu'est-ce qu'une Promise ? Quels sont ses états ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Comment gère-t-on les erreurs avec async/await ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Différence entre callback, Promise et async/await ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Qu'est-ce que le "callback hell" et comment y remédier ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Différence entre Promise.all, Promise.allSettled, Promise.race ?</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Que retourne une fonction async sans return ? Est-ce utilisable avec .then() ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 15 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body"><div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Expliquez async/await — comment ça marche ?"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> async/await est du sucre syntaxique sur les Promises. async rend une fonction retourner une Promise. await suspend l'exécution jusqu'à la résolution.</li>
+<li><strong>Exemple :</strong> <code>const data = await fetch('/api').then(r=>r.json())</code> — s'écrit clairement sans .then() chaîné.</li>
+<li><strong>Cas réel :</strong> Dans mon API React, j'utilise async/await avec try/catch pour tous mes appels fetch — plus lisible qu'une chaîne de .then().</li>
+<li><strong>Piège :</strong> await ne peut s'utiliser QUE dans une fonction async. Et une fonction async retourne TOUJOURS une Promise.</li>
+</ol></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 15 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle">Erreurs de candidats</div></div></div>
+<div class="slide-body"><div class="card w"><h3 class="cw">❌ "async/await remplace les Promises"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> async/await <em>utilise</em> les Promises. Ce n'est pas une alternative, c'est une syntaxe plus lisible.<br>
+<strong class="cs">✅</strong> Une fonction async retourne toujours une Promise — on peut l'appeler avec .then().</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "await bloque tout JavaScript"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> await suspend SEULEMENT la fonction async courante. Le reste du code JS continue.<br>
+<strong class="cs">✅</strong> "await suspend la fonction courante et rend le contrôle à l'Event Loop, non au programme entier."</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 15 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle">Scénario réel</div></div></div>
+<div class="slide-body"><div class="card g"><h3 class="cg">🎭 Jury — Code Review :</h3>
+<pre style="font-size:0.78rem">// Bug potentiel — trouvez le problème
+async function loadUsers() {
+  const response = fetch('/api/users');
+  const data = response.json();
+  return data;
+}</pre></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attendu</h3>
+<ul style="font-size:0.86rem"><li>Manque <code>await</code> devant fetch et .json()</li>
+<li><code>response</code> est une Promise, pas un objet Response</li>
+<li><code>response.json()</code> sur une Promise → TypeError</li></ul>
+<pre style="font-size:0.76rem">// Correction
+async function loadUsers() {
+  const response = await fetch('/api/users');
+  const data = await response.json();
+  return data;
+}</pre></div></div></div><div class="slide section-cover"><div class="cover-num">🗂️</div>
+<div class="cover-cid">Concept 16 / 20</div><div class="cover-title">Arrays Avancés</div>
+<div class="cover-desc">map, filter, reduce — les méthodes fonctionnelles incontournables</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 16 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition & Enjeux</div></div></div>
+<div class="slide-body"><div class="cols3">
+<div class="card a"><h3 class="ca">map()</h3>
+<p style="font-size:0.84rem">Transforme chaque élément, retourne un <strong>nouveau tableau</strong> de même taille.</p></div>
+<div class="card s"><h3 class="cs">filter()</h3>
+<p style="font-size:0.84rem">Garde les éléments passant un test, retourne un <strong>nouveau tableau plus court</strong>.</p></div>
+<div class="card g"><h3 class="cg">reduce()</h3>
+<p style="font-size:0.84rem">Réduit le tableau à <strong>une seule valeur</strong> (somme, objet, string...).</p></div>
+</div>
+<div class="ql q" style="margin-top:10px">🎤 Jury soutenance : "Filtrez les produits actifs et calculez leur prix total" → map+filter+reduce!</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 16 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemple concret</div></div></div>
+<div class="slide-body"><pre style="font-size:0.74rem">const products = [
+  { name: "Laptop", price: 999, active: true },
+  { name: "Mouse",  price: 29,  active: false },
+  { name: "Keyboard", price: 79, active: true },
+];
+
+// map() — transformer
+const names = products.map(p => p.name);
+// ["Laptop", "Mouse", "Keyboard"]
+
+// filter() — filtrer
+const actives = products.filter(p => p.active);
+// [{Laptop}, {Keyboard}]
+
+// reduce() — accumuler
+const total = products
+  .filter(p => p.active)
+  .map(p => p.price)
+  .reduce((acc, price) => acc + price, 0);
+// 1078
+
+// find() — 1er élément
+const expensive = products.find(p => p.price > 500);
+
+// findIndex(), some(), every(), flat(), flatMap()</pre></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 16 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Visualisation</div></div></div>
+<div class="slide-body"><div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Pipeline fonctionnel — chaîner map + filter + reduce</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap">
+<div class="anode a" style="text-align:center">📦 Array original<br><span style="font-size:0.68rem">[{...},{...},{...}]</span></div>
+<span class="arr">→</span>
+<div class="anode w" style="text-align:center">.filter()<br><span style="font-size:0.68rem">garde actifs</span></div>
+<span class="arr">→</span>
+<div class="anode s" style="text-align:center">.map()<br><span style="font-size:0.68rem">extrait prix</span></div>
+<span class="arr">→</span>
+<div class="anode g" style="text-align:center">.reduce()<br><span style="font-size:0.68rem">somme → 1078</span></div>
+</div>
+<div class="ql" style="margin-top:12px;text-align:left">Immutables : map/filter/reduce ne modifient JAMAIS le tableau original.</div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 16 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body"><div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> map=transformer, filter=filtrer, reduce=accumuler. Retournent de nouveaux tableaux.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Chaîner les méthodes. find/some/every. Utiliser reduce pour grouper ou calculer.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Différence forEach vs map. flatMap. Approche fonctionnelle vs impérative.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 16 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">Classées par niveau</div></div></div>
+<div class="slide-body"><div class="qrow"><span>Différence entre <code>map()</code> et <code>forEach()</code> ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Que retourne <code>filter()</code> si aucun élément ne correspond ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Calculez la somme des scores supérieurs à 50 d'un tableau d'objets.</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Comment grouper un tableau d'objets par propriété avec reduce ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Implémentez votre propre <code>map()</code> avec <code>reduce()</code>.</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Différence entre <code>find()</code> et <code>filter()</code> ? Quelle est la plus performante pour trouver 1 élément ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 16 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body"><div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 Mise en situation jury : "Calculez le total des commandes actives"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> map transforme, filter sélectionne, reduce accumule. Toutes sont immutables et chaînables.</li>
+<li><strong>Exemple :</strong> <code>orders.filter(o=>o.active).map(o=>o.total).reduce((s,t)=>s+t, 0)</code></li>
+<li><strong>Cas réel :</strong> Dans mon projet e-commerce, j'affiche le panier avec map pour les items et reduce pour le total.</li>
+<li><strong>Piège :</strong> forEach ne retourne rien — ne pas essayer de chaîner. Utiliser map si on a besoin du résultat.</li>
+</ol></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 16 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle">Erreurs de candidats</div></div></div>
+<div class="slide-body"><div class="card w"><h3 class="cw">❌ "map() modifie le tableau existant"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> map/filter/reduce retournent de nouveaux tableaux. Le tableau original est inchangé.<br>
+<strong class="cs">✅</strong> Pour muter directement → forEach ou une boucle for (mais éviter si possible).</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ Oublier la valeur initiale dans reduce()</h3>
+<pre style="font-size:0.75rem">[].reduce((acc, x) => acc + x); // TypeError sur tableau vide!</pre>
+<strong class="cs">✅ Toujours passer la valeur initiale : <code>.reduce((acc, x) => acc + x, 0)</code></strong></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 16 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle">Scénario réel</div></div></div>
+<div class="slide-body"><div class="card g"><h3 class="cg">🎭 Jury (mise en situation réelle) :</h3>
+<p style="font-size:0.9rem"><em>"Vous avez un tableau d'employés. Trouvez le salaire moyen des employés du département RH."</em></p></div>
+<pre style="font-size:0.76rem">const employees = [
+  {name:"Alice", dept:"RH", salary:3000},
+  {name:"Bob",   dept:"IT", salary:4000},
+  {name:"Carol", dept:"RH", salary:3500},
+];
+const rhEmployees = employees.filter(e => e.dept === "RH");
+const avgSalary = rhEmployees.reduce((sum, e) => sum + e.salary, 0) / rhEmployees.length;
+console.log(avgSalary); // 3250</pre></div></div><div class="slide section-cover"><div class="cover-num">💫</div>
+<div class="cover-cid">Concept 17 / 20</div><div class="cover-title">Spread / Rest</div>
+<div class="cover-desc">L'opérateur ... et ses deux usages</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 17 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition & Enjeux</div></div></div>
+<div class="slide-body"><div class="cols2">
+<div class="card a"><h3 class="ca">💫 Spread ...</h3>
+<p style="font-size:0.87rem"><strong>Étale</strong> les éléments d'un itérable dans un autre contexte.<br>Utilisé lors de l'<em>utilisation</em> d'un tableau/objet.</p>
+<pre style="font-size:0.73rem">const arr = [1, 2, 3];
+Math.max(...arr);        // 3
+const copy = [...arr];   // copie
+const merged = [...a, ...b];</pre></div>
+<div class="card s"><h3 class="cs">📦 Rest ...</h3>
+<p style="font-size:0.87rem"><strong>Collecte</strong> les arguments restants en tableau.<br>Utilisé lors de la <em>définition</em> d'une fonction.</p>
+<pre style="font-size:0.73rem">function sum(...nums) {
+  return nums.reduce((a,b) => a+b, 0);
+}
+sum(1, 2, 3, 4); // 10</pre></div>
+</div>
+<div class="ql">💡 Même syntaxe <code>...</code> — l'usage dépend du contexte : spread = "éclater", rest = "ramasser".</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 17 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemple concret</div></div></div>
+<div class="slide-body"><pre style="font-size:0.74rem">// ═══ SPREAD ═══
+// Copie shallow d'array
+const original = [1, 2, 3];
+const copy = [...original]; // [1, 2, 3] — nouvelle référence
+
+// Fusion d'arrays
+const merged = [...arr1, ...arr2, 4, 5];
+
+// Copy d'objet
+const obj = { a: 1, b: 2 };
+const copy2 = { ...obj }; // shallow copy
+const extended = { ...obj, c: 3, b: 99 }; // b overridden
+
+// Passer les args d'un tableau à une fonction
+const nums = [3, 1, 4, 1, 5];
+Math.max(...nums); // 5
+
+// ═══ REST ═══
+function log(first, ...rest) {
+  console.log("first:", first);
+  console.log("rest:", rest); // tableau
+}
+log(1, 2, 3, 4); // first:1, rest:[2,3,4]
+
+// Destructuring avec rest
+const [head, ...tail] = [1, 2, 3, 4];
+// head=1, tail=[2,3,4]</pre></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 17 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Visualisation</div></div></div>
+<div class="slide-body"><div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Spread vs Rest — même syntaxe, sens opposé</div>
+<div class="cols2" style="gap:20px">
+<div>
+<div style="color:var(--accent2);font-weight:700;font-size:0.82rem;margin-bottom:8px">SPREAD — éclate ←</div>
+<pre style="font-size:0.75rem">[1,2,3] → 1, 2, 3
+{a,b}   → a:, b:
+// Contexte = utilisation</pre></div>
+<div>
+<div style="color:var(--accent);font-weight:700;font-size:0.82rem;margin-bottom:8px">REST — ramasse →</div>
+<pre style="font-size:0.75rem">1, 2, 3 → [1,2,3]
+...args  → tableau
+// Contexte = définition</pre></div>
+</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 17 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body"><div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> Spread étale un array. Rest collecte les args. Même syntaxe, positions différentes.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Shallow copy avec spread. Fusion d'objets. Rest avec destructuring.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Ordre de priorité dans spread d'objets (dernier l'emporte). Différence avec Object.assign.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 17 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">Classées par niveau</div></div></div>
+<div class="slide-body"><div class="qrow"><span>Quelle est la différence entre spread et rest ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Comment copier un tableau avec spread ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Comment fusionner deux objets JavaScript ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Que se passe-t-il si les deux objets ont la même clé dans le spread ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Différence entre spread et <code>Object.assign()</code> ?</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Peut-on utiliser spread sur un string ? Que se passe-t-il ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 17 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body"><div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Expliquez spread et rest avec des exemples concrets."</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> Spread (...) "explose" un itérable. Rest (...) "collecte" les arguments restants dans un tableau.</li>
+<li><strong>Exemple :</strong> <code>Math.max(...[1,5,3])</code> = spread. <code>function f(a, ...rest){}</code> = rest.</li>
+<li><strong>Cas réel :</strong> Dans React, je fusionne le state avec spread : <code>setState({...state, name: "nouveau"})</code>.</li>
+<li><strong>Piège :</strong> Spread copie en shallow — les objets imbriqués sont toujours des références partagées.</li>
+</ol></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 17 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle">Erreurs de candidats</div></div></div>
+<div class="slide-body"><div class="card w"><h3 class="cw">❌ Confusion spread = deep copy</h3>
+<pre style="font-size:0.75rem">const a = { x: { y: 1 } };
+const b = { ...a };
+b.x.y = 99;
+console.log(a.x.y); // 99 — pas une deep copy!</pre>
+<strong class="cs">✅ Pour deep copy : <code>structuredClone(a)</code> ou <code>JSON.parse(JSON.stringify(a))</code></strong></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "rest c'est la même chose qu'arguments"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> <code>arguments</code> (objet Array-like, pas disponible dans arrow). rest donne un vrai Array.<br>
+<strong class="cs">✅</strong> rest supporte toutes les méthodes Array (map, filter...) — arguments non.</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 17 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle">Scénario réel</div></div></div>
+<div class="slide-body"><div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<p style="font-size:0.9rem"><em>"Écrivez une fonction qui accepte un nombre indéterminé d'arguments numériques et retourne leur moyenne."</em></p></div>
+<pre style="font-size:0.76rem">// Avec rest parameter
+function average(...nums) {
+  if (nums.length === 0) return 0;
+  return nums.reduce((sum, n) => sum + n, 0) / nums.length;
+}
+average(10, 20, 30); // 20
+average(1, 2, 3, 4, 5); // 3</pre></div></div><div class="slide section-cover"><div class="cover-num">📂</div>
+<div class="cover-cid">Concept 18 / 20</div><div class="cover-title">Destructuring</div>
+<div class="cover-desc">Extraire des données de tableaux et objets élégamment</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 18 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition & Enjeux</div></div></div>
+<div class="slide-body"><div class="cols2">
+<div class="card a"><h3 class="ca">📦 Object Destructuring</h3>
+<pre style="font-size:0.74rem">const {name, age} = user;
+// Renommer
+const {name: userName} = user;
+// Valeur par défaut
+const {role = "user"} = user;
+// Imbriqué
+const {address: {city}} = user;</pre></div>
+<div class="card s"><h3 class="cs">📋 Array Destructuring</h3>
+<pre style="font-size:0.74rem">const [first, second] = arr;
+// Ignorer des éléments
+const [,, third] = arr;
+// Swap de variables!
+[a, b] = [b, a];
+// Avec rest
+const [head, ...tail] = arr;</pre></div>
+</div>
+<div class="ql q">🎤 Fréquent en soutenance : déstructurer des paramètres de fonction, extraire de l'API.</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 18 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemple concret</div></div></div>
+<div class="slide-body"><pre style="font-size:0.73rem">// Paramètre de fonction déstructuré
+function displayUser({ name, age, role = "user" }) {
+  console.log(`${name}, ${age}, ${role}`);
+}
+displayUser({ name: "Alice", age: 25 });
+
+// Déstructurer la réponse d'une API
+const { data: { users }, status } = await axios.get('/api/users');
+
+// Boucle avec déstructuring
+const items = [{id:1,name:"A"},{id:2,name:"B"}];
+for (const {id, name} of items) {
+  console.log(id, name);
+}
+
+// Import sélectif (module)
+import { useState, useEffect } from 'react';
+
+// Swap sans variable temporaire
+let x = 1, y = 2;
+[x, y] = [y, x];
+console.log(x, y); // 2, 1</pre></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 18 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Visualisation</div></div></div>
+<div class="slide-body"><div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Destructuring vs accès classique</div>
+<div class="cols2" style="gap:16px">
+<div>
+<div style="color:var(--warn);font-weight:700;font-size:0.8rem;margin-bottom:8px">❌ Sans destructuring</div>
+<pre style="font-size:0.74rem">const name = user.name;
+const age = user.age;
+const city = user.address.city;
+const role = user.role || "user";</pre>
+</div>
+<div>
+<div style="color:var(--accent2);font-weight:700;font-size:0.8rem;margin-bottom:8px">✅ Avec destructuring</div>
+<pre style="font-size:0.74rem">const {
+  name, age,
+  address: { city },
+  role = "user"
+} = user;
+// 4x plus concis!</pre>
+</div>
+</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 18 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body"><div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> Extraire des propriétés d'objet et des éléments de tableau proprement.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Destructuring dans les paramètres, valeurs par défaut, imbriqué, avec rest.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Pattern matching, renommage, destructuring dans les imports React.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 18 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">Classées par niveau</div></div></div>
+<div class="slide-body"><div class="qrow"><span>Comment extraire <code>name</code> et <code>age</code> d'un objet user ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Comment donner une valeur par défaut lors du destructuring ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Comment swapper deux variables avec destructuring ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Destructurez un objet imbriqué (<code>user.address.city</code>).</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Comment renommer une propriété lors du destructuring ?</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Qu'est-ce que le "parameter destructuring" dans une fonction ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 18 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body"><div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Expliquez le destructuring avec un cas réel."</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> Le destructuring permet d'extraire des valeurs de tableaux ou d'objets dans des variables distinctes, en une expression.</li>
+<li><strong>Exemple :</strong> <code>const {name, age=18} = user</code> — extrait name et age avec défaut.</li>
+<li><strong>Cas réel :</strong> Dans mon API, je déstructure la réponse : <code>const {data, status} = await axios.get(url)</code>. Dans React : <code>const [count, setCount] = useState(0)</code>.</li>
+<li><strong>Piège :</strong> Si la propriété n'existe pas et qu'il n'y a pas de valeur par défaut → undefined (pas d'erreur).</li>
+</ol></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 18 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle">Erreurs de candidats</div></div></div>
+<div class="slide-body"><div class="card w"><h3 class="cw">❌ "Destructuring copie les objets imbriqués"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> Destructuring extrait des valeurs — les objets imbriqués restent des références.<br>
+<strong class="cs">✅</strong> <code>const {addr} = user</code> → addr et user.addr pointent le même objet.</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ Confondre destructuring et spread</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> Destructuring extrait des valeurs nommées. Spread copie/fusionne des structures.<br>
+<strong class="cs">✅</strong> On peut combiner : <code>const {a, ...rest} = obj</code> — destructuring avec rest operator.</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 18 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle">Scénario réel</div></div></div>
+<div class="slide-body"><div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<p style="font-size:0.9rem"><em>"Réécrivez cette fonction en utilisant le destructuring sur les paramètres :"</em></p>
+<pre style="font-size:0.78rem">function display(user) {
+  console.log(user.name + " - " + user.role);
+}</pre></div>
+<pre style="font-size:0.76rem">// Avec destructuring
+function display({ name, role = "user" }) {
+  console.log(`${name} - ${role}`);
+}
+// Bonus: appel identique
+display({ name: "Alice", role: "admin" });</pre></div></div><div class="slide section-cover"><div class="cover-num">📦</div>
+<div class="cover-cid">Concept 19 / 20</div><div class="cover-title">Modules ES6</div>
+<div class="cover-desc">import / export — une base par module</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🔍</span><div>
+<div class="slide-num">Concept 19 &bull; Slide 1/8</div>
+<div class="slide-title">Introduction</div><div class="slide-subtitle">Définition & Enjeux</div></div></div>
+<div class="slide-body"><div class="cols2">
+<div class="card a"><h3 class="ca">📤 export</h3>
+<pre style="font-size:0.73rem">// Named exports
+export const PI = 3.14;
+export function add(a,b) { return a+b; }
+export class User { ... }
+
+// Default export (1 par fichier)
+export default class App { ... }
+
+// Export groupé
+export { add, PI };</pre></div>
+<div class="card s"><h3 class="cs">📥 import</h3>
+<pre style="font-size:0.73rem">// Named imports
+import { add, PI } from './math.js';
+
+// Default import (nom libre)
+import App from './App.js';
+
+// Alias
+import { add as sum } from './math.js';
+
+// Namespace import
+import * as Math from './math.js';
+Math.add(1,2);</pre></div>
+</div>
+<div class="ql">💡 UNE chose importante par module. Default pour la chose principale, named pour les utilitaires.</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🧱</span><div>
+<div class="slide-num">Concept 19 &bull; Slide 2/8</div>
+<div class="slide-title">Explication</div><div class="slide-subtitle">Exemple concret</div></div></div>
+<div class="slide-body"><pre style="font-size:0.73rem">// utils.js
+export const formatDate = (d) => d.toLocaleDateString('fr-FR');
+export const capitalize = (s) => s[0].toUpperCase() + s.slice(1);
+export default { formatDate, capitalize }; // objet par défaut
+
+// api.js
+const BASE_URL = 'https://api.example.com'; // non exportée = privée
+export async function getUsers() {
+  const r = await fetch(`${BASE_URL}/users`);
+  return r.json();
+}
+export async function getUser(id) {
+  const r = await fetch(`${BASE_URL}/users/${id}`);
+  return r.json();
+}
+
+// main.js
+import { getUsers, getUser } from './api.js';
+import { formatDate } from './utils.js';
+
+const users = await getUsers();
+users.forEach(u => console.log(formatDate(new Date(u.createdAt))));</pre></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎬</span><div>
+<div class="slide-num">Concept 19 &bull; Slide 3/8</div>
+<div class="slide-title">Animation</div><div class="slide-subtitle">Visualisation</div></div></div>
+<div class="slide-body"><div class="abox">
+<div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">CommonJS (Node.js) vs ES Modules — évolution</div>
+<div class="cols2" style="gap:16px">
+<div>
+<div style="color:var(--warn);font-weight:700;font-size:0.8rem;margin-bottom:8px">CJS — CommonJS (ancien)</div>
+<pre style="font-size:0.74rem">// export
+module.exports = { add };
+// import
+const { add } = require('./math');</pre>
+<p style="font-size:0.78rem;color:var(--muted)">Synchrone, dynamique, Node.js historique</p>
+</div>
+<div>
+<div style="color:var(--accent2);font-weight:700;font-size:0.8rem;margin-bottom:8px">ESM — ES Modules (moderne)</div>
+<pre style="font-size:0.74rem">// export
+export function add() {}
+// import
+import { add } from './math.js';</pre>
+<p style="font-size:0.78rem;color:var(--muted)">Asynchrone, statique, tree-shakeable</p>
+</div>
+</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">📊</span><div>
+<div class="slide-num">Concept 19 &bull; Slide 4/8</div>
+<div class="slide-title">3 Niveaux</div><div class="slide-subtitle">Maîtrise progressive</div></div></div>
+<div class="slide-body"><div class="lvl l1"><div class="bdg l1">N1</div><div><strong class="cs">Bases :</strong> import/export. Named vs default. Un fichier = un module.</div></div>
+<div class="lvl l2"><div class="bdg l2">N2</div><div><strong class="ca">Réel :</strong> Organisation de code. Private (non-exporté). CJS vs ESM. Tree-shaking.</div></div>
+<div class="lvl l3"><div class="bdg l3">N3</div><div><strong class="cg">Soutenance :</strong> Dynamic import(). Circular dependencies. type="module" en HTML.</div></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❓</span><div>
+<div class="slide-num">Concept 19 &bull; Slide 5/8</div>
+<div class="slide-title">Questions</div><div class="slide-subtitle">Classées par niveau</div></div></div>
+<div class="slide-body"><div class="qrow"><span>Quelle est la différence entre named export et default export ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Combien de default exports peut-on avoir par fichier ?</span><span class="qb d">Débutant</span></div>
+<div class="qrow"><span>Comment importer tout le contenu d'un module sous un namespace ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Différence entre CJS (require) et ESM (import) ?</span><span class="qb i">Intermédiaire</span></div>
+<div class="qrow"><span>Qu'est-ce que le tree-shaking et comment les modules ES6 le permettent ?</span><span class="qb a">Avancé</span></div>
+<div class="qrow"><span>Qu'est-ce que le dynamic import() ? Dans quel cas l'utiliser ?</span><span class="qb a">Avancé</span></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎓</span><div>
+<div class="slide-num">Concept 19 &bull; Slide 6/8</div>
+<div class="slide-title">Explain Like Jury</div><div class="slide-subtitle">Réponse modèle</div></div></div>
+<div class="slide-body"><div class="model">
+<div style="font-size:0.82rem;font-weight:700;color:var(--accent2);margin-bottom:10px">📌 "Named export vs default export — quand utiliser lequel ?"</div>
+<ol style="padding-left:16px;font-size:0.86rem;line-height:1.9">
+<li><strong>Définition :</strong> Named = plusieurs exports par fichier, importés avec {}. Default = un seul par fichier, importé sans {}.</li>
+<li><strong>Exemple :</strong> <code>export const add = ...</code> → <code>import {add}</code>. <code>export default class App</code> → <code>import App</code> (nom libre).</li>
+<li><strong>Cas réel :</strong> Fichier utils.js → named exports pour chaque utility. Composant React → default export pour le composant principal.</li>
+<li><strong>Piège :</strong> Mélanger la syntaxe require (CJS) et import (ESM) dans le même projet — incompatibles sans configuration Babel/webpack.</li>
+</ol></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">❌</span><div>
+<div class="slide-num">Concept 19 &bull; Slide 7/8</div>
+<div class="slide-title">Mauvaises Réponses</div><div class="slide-subtitle">Erreurs de candidats</div></div></div>
+<div class="slide-body"><div class="card w"><h3 class="cw">❌ "on peut avoir plusieurs default exports"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> Un seul default export par fichier. SyntaxError si on essaie d'en mettre deux.<br>
+<strong class="cs">✅</strong> "Un default, autant de named qu'on veut. Le default est la chose principale du module."</p></div>
+<div class="card w" style="margin-top:8px"><h3 class="cw">❌ "import {} c'est pour tout importer"</h3>
+<div class="divider"></div>
+<p style="font-size:0.85rem"><strong class="cw">Faux :</strong> <code>import {}</code> importe des exports nommés spécifiques. Pour tout importer : <code>import * as Ns</code>.<br>
+<strong class="cs">✅</strong> Les accolades = sélection des named exports. <code>*</code> = namespace import complet.</p></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">💼</span><div>
+<div class="slide-num">Concept 19 &bull; Slide 8/8</div>
+<div class="slide-title">Mise en Situation</div><div class="slide-subtitle">Scénario réel</div></div></div>
+<div class="slide-body"><div class="card g"><h3 class="cg">🎭 Jury :</h3>
+<p style="font-size:0.9rem"><em>"Dans votre projet React, comment organisez-vous vos fichiers et imports ? Pourquoi ?"</em></p></div>
+<div class="card a" style="margin-top:10px"><h3 class="ca">🎯 Attendu</h3>
+<ul style="font-size:0.86rem"><li>Un composant par fichier, default export</li>
+<li>Utils/hooks séparés, named exports</li>
+<li>Barrel files (index.js) pour regrouper</li>
+<li>Mentionner la lisibilité, la maintenabilité, le tree-shaking</li></ul></div>
+<div class="ql" style="margin-top:10px">💬 "Je structure par feature — chaque composant dans son fichier avec default export. Les utilitaires dans utils.js avec named exports pour faciliter le tree-shaking et l'autocompletion."</div></div></div><div class="slide section-cover"><div class="cover-num">🎁</div>
+<div class="cover-cid">Concept 20 / 20</div><div class="cover-title">Bonus — Conseils Soutenance</div>
+<div class="cover-desc">Méthode, pièges à éviter, et exercices rapides</div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🏆</span><div>
+<div class="slide-num">Concept 20 &bull; Slide 1/8</div>
+<div class="slide-title">Top 10 Conseils Jury</div><div class="slide-subtitle">Pour réussir votre soutenance</div></div></div>
+<div class="slide-body">
+<div class="cols2">
+<div class="card s"><h3 class="cs">✅ Avant la soutenance</h3>
+<ol style="font-size:0.84rem;padding-left:14px">
+<li>Tester son projet à fond — les bugs démo sont éliminatoires</li>
+<li>Préparer une présentation de 5min fluide</li>
+<li>Réviser les 3 piliers : JS algorithmique + SQL + POO</li>
+<li>S'entraîner à expliquer à voix haute</li>
+<li>Préparer ses arguments pour chaque choix technique</li>
+</ol></div>
+<div class="card a"><h3 class="ca">🎯 Pendant la soutenance</h3>
+<ol style="font-size:0.84rem;padding-left:14px">
+<li>Penser à voix haute pendant les exercices</li>
+<li>Dire "je ne suis pas sûr, voilà ma réflexion" plutôt que de se taire</li>
+<li>Commencer par ce qu'on sait, même si incomplet</li>
+<li>Ne pas confondre syntaxe PHP et JS</li>
+<li>Argumenter ses choix : "J'ai choisi X parce que..."</li>
+</ol></div>
+</div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">⚠️</span><div>
+<div class="slide-num">Concept 20 &bull; Slide 2/8</div>
+<div class="slide-title">Pièges à Éviter</div><div class="slide-subtitle">Erreurs observées sur +80 candidats</div></div></div>
+<div class="slide-body">
+<div class="card w"><h3 class="cw">❌ Les erreurs les plus fatales</h3>
+<ul style="font-size:0.87rem">
+<li>Dire "j'utilise l'injection de dépendances" sans pouvoir l'expliquer</li>
+<li>Confondre syntaxe PHP et JavaScript dans un exercice</li>
+<li>Dire que <code>async/await remplace les Promises</code> — faux, c'est du sucre syntaxique</li>
+<li>Confondre <code>==</code> et <code>===</code> et leurs implications</li>
+<li>Ne pas savoir où est la logique d'auth dans son propre code</li>
+<li>Commits tous du même jour = IA détectée (noté négativement)</li>
+<li>Projet avec des bugs non corrigés en démo</li>
+<li>Confondre <code>null</code> et <code>undefined</code></li>
+</ul></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">⚡</span><div>
+<div class="slide-num">Concept 20 &bull; Slide 3/8</div>
+<div class="slide-title">Mini Défis JS</div><div class="slide-subtitle">À faire en 15 minutes — niveau soutenance</div></div></div>
+<div class="slide-body">
+<div class="card a"><h3 class="ca">⚡ Challenge 1 — Algorithmique</h3>
+<pre style="font-size:0.75rem">// Supprimer les doublons d'un tableau
+const arr = [1, 2, 2, 3, 3, 4, 5, 5];
+// → [1, 2, 3, 4, 5]
+// Méthodes : Set, filter+indexOf, reduce</pre></div>
+<div class="card s" style="margin-top:8px"><h3 class="cs">⚡ Challenge 2 — Objets</h3>
+<pre style="font-size:0.75rem">// Grouper par département
+const emps = [
+  {name:"Alice",dept:"RH"}, {name:"Bob",dept:"IT"},
+  {name:"Carol",dept:"RH"}
+];
+// → { RH: [Alice,Carol], IT: [Bob] }
+// Avec reduce()</pre></div>
+<div class="card g" style="margin-top:8px"><h3 class="cg">⚡ Challenge 3 — Async</h3>
+<pre style="font-size:0.75rem">// Fetcher 3 users en parallèle
+const ids = [1, 2, 3];
+// Utiliser Promise.all + map</pre></div></div></div><div class="slide"><div class="slide-header"><span class="slide-icon">🎯</span><div>
+<div class="slide-num">Concept 20 &bull; Slide 4/8</div>
+<div class="slide-title">Méthode Explain Like Jury</div><div class="slide-subtitle">Template de réponse parfaite</div></div></div>
+<div class="slide-body">
+<div class="model">
+<div style="font-size:0.85rem;font-weight:700;color:var(--accent2);margin-bottom:12px">📌 Template de réponse universelle — 4 étapes</div>
+<div class="lvl l1" style="margin:6px 0"><div class="bdg l1">1</div><div><strong class="cs">DÉFINITION</strong> — Commencez par une définition claire et concise en 1-2 phrases.</div></div>
+<div class="lvl l2" style="margin:6px 0"><div class="bdg l2">2</div><div><strong class="ca">EXEMPLE</strong> — Donnez un exemple de code simple et parlant. Codez si possible.</div></div>
+<div class="lvl l3" style="margin:6px 0"><div class="bdg l3">3</div><div><strong class="cg">CAS RÉEL</strong> — Liez à votre projet : "Dans mon projet, j'ai utilisé X pour Y."</div></div>
+<div class="lvl l1" style="margin:6px 0"><div class="bdg l1">4</div><div><strong class="cs">PIÈGE</strong> — Mentionnez un piège ou une nuance avancée. Différenciez-vous.</div></div>
+</div>
+<div class="ql q" style="margin-top:10px">💡 Cette méthode montre que vous maîtrisez le concept à 3 niveaux : théorie, pratique, et expertise.</div></div></div>
+</body>
+</html>
